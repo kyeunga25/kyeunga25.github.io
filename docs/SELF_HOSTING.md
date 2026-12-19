@@ -35,7 +35,7 @@ repository 子路徑，你需要同步調整 root-relative links、canonical、r
 
 - `index.html` 的姓名、介紹、links、canonical、Open Graph、Twitter Card 及 JSON-LD；
 - `robots.txt` 與 `sitemap.xml` 的 hostname；
-- `404.html` 的 home link；
+- `404.html` 的 home link、根目錄樣式及 favicon 路徑；
 - `assets/` 內每個圖片的來源、授權、metadata 及內容；
 - `docs/PROJECT_STATUS.md` 是否仍需要保留，以及所有 project claims 是否有公開證據。
 
