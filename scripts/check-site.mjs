@@ -67,19 +67,11 @@ const requiredIndexFragments = [
   '"@type": "ProfilePage"',
   "Wallpect",
   "Anisonary",
-  "StudyMix AI",
-  "AisleStage",
-  "Personal Space",
-  "RigStage",
   "Learning, building, and moving toward the next stage.",
   "Released v0.4.0 · No uploads",
-  "v0.8.0 source, release and live",
   "STAGE",
   "765",
   "The stars are shining. The show goes on.",
-  "https://space.k-y.cc/",
-  "assets/project-personal-space.webp",
-  "assets/project-rigstage.webp",
 ];
 
 for (const fragment of requiredIndexFragments) {
@@ -120,8 +112,8 @@ const projectCards = [
 ].map((match) => match[0]);
 
 assert(
-  projectCards.length === 6,
-  `index.html must contain exactly 6 unified project cards; found ${projectCards.length}`,
+  projectCards.length === 2,
+  `index.html must contain exactly 2 unified project cards; found ${projectCards.length}`,
 );
 
 for (const card of projectCards) {
@@ -141,36 +133,24 @@ for (const card of projectCards) {
 }
 
 const projectStatus = await read("docs/PROJECT_STATUS.md");
-const overviewProjects = [
-  ["RigStage", "rigstage", "pc-ai-3d-builder"],
-  ["AisleStage", "aislestage", "aislestage"],
-  ["StudyMix AI", "studymix", "studymix-ai"],
-];
-
-for (const [title, hostname, repository] of overviewProjects) {
-  const card = projectCards.find((entry) =>
-    entry.includes(`<h3>${title}</h3>`),
-  );
-  assert(card, `index.html is missing the ${title} project card`);
-  const overview = `https://${hostname}.k-y.cc/`;
-  const links = card.match(/<div class="project-links">([\s\S]*?)<\/div>/)[1];
-  const destinations = [...links.matchAll(/href="([^"]+)"/g)].map(
+for (const name of ["Anisonary", "Wallpect"]) {
+  const card = projectCards.find((entry) => entry.includes(`<h3>${name}</h3>`));
+  assert(card, `Missing ${name} card`);
+  const slug = name.toLowerCase();
+  const site = `https://${slug}.k-y.cc/`;
+  const repo = `https://github.com/kyeunga25/${slug}`;
+  const destinations = [...card.matchAll(/href="([^"]+)"/g)].map(
     (match) => match[1],
   );
   assert(
-    destinations.length === 1 && destinations[0] === overview,
-    `${title} must link only to its product overview`,
+    JSON.stringify(destinations) === JSON.stringify([site, site, repo]),
+    `Check ${name} destinations`,
   );
-  assert(
-    projectStatus.includes(`](${overview})`),
-    `Project status must link to the ${title} product overview`,
-  );
-  const source = `github.com/kyeunga25/${repository}`;
-  assert(
-    !indexHtml.toLowerCase().includes(source) &&
-      !projectStatus.toLowerCase().includes(source),
-    `Public content must omit ${title} repository and release links`,
-  );
+  for (const url of [site, repo])
+    assert(
+      projectStatus.includes(`](${url})`),
+      `Missing ${name} project status link`,
+    );
 }
 
 assert(
@@ -226,17 +206,22 @@ for (const relativePath of htmlFiles) {
       continue;
     }
 
-    const cleanReference = reference.split(/[?#]/, 1)[0];
-    if (!cleanReference || cleanReference === "/") continue;
-
-    if (cleanReference.startsWith("/#")) {
+    if (relativePath === "404.html") {
       assert(
-        indexHtml.includes(`id="${cleanReference.slice(2)}"`),
+        /^\/(?!\/)/.test(reference),
+        `404.html requires a site-root path for ${reference}`,
+      );
+    }
+    if (reference.startsWith("/#")) {
+      assert(
+        indexHtml.includes(`id="${reference.slice(2)}"`),
         `${relativePath} links to a missing homepage anchor`,
       );
       continue;
     }
 
+    const cleanReference = reference.split(/[?#]/, 1)[0];
+    if (!cleanReference || cleanReference === "/") continue;
     const localPath = cleanReference.startsWith("/")
       ? cleanReference.slice(1)
       : path.join(path.dirname(relativePath), cleanReference);

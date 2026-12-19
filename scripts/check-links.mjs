@@ -2,6 +2,8 @@ import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { probeLink } from "./link-probe.mjs";
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceFiles = [
   "index.html",
@@ -20,16 +22,20 @@ const sources = await Promise.all(
   })),
 );
 
-const urls = new Set();
+const urls = new Map();
+function addUrl(url, source) {
+  if (!urls.has(url)) urls.set(url, new Set());
+  urls.get(url).add(source);
+}
 const failures = [];
 
 for (const source of sources) {
   for (const match of source.contents.matchAll(/href="(https:[^"]+)"/g)) {
-    urls.add(match[1]);
+    addUrl(match[1], source.relativePath);
   }
 
   for (const match of source.contents.matchAll(/\]\((https:[^)]+)\)/g)) {
-    urls.add(match[1]);
+    addUrl(match[1], source.relativePath);
   }
 
   if (!source.relativePath.endsWith(".md")) continue;
@@ -51,35 +57,11 @@ for (const source of sources) {
   }
 }
 
-for (const url of [...urls].sort()) {
-  try {
-    let response = await fetch(url, {
-      method: "HEAD",
-      redirect: "follow",
-      headers: { "user-agent": "k-y.cc-link-check" },
-      signal: AbortSignal.timeout(20_000),
-    });
-
-    if (response.status === 405) {
-      response = await fetch(url, {
-        method: "GET",
-        redirect: "follow",
-        headers: { "user-agent": "k-y.cc-link-check" },
-        signal: AbortSignal.timeout(20_000),
-      });
-      await response.body?.cancel();
-    }
-
-    if (response.status >= 400) {
-      failures.push(`${url} returned ${response.status}`);
-    } else {
-      console.log(`${response.status} ${url}`);
-    }
-  } catch (error) {
-    failures.push(
-      `${url} failed: ${error instanceof Error ? error.message : String(error)}`,
-    );
-  }
+for (const url of [...urls.keys()].sort()) {
+  const { ok, attempts } = await probeLink(url);
+  const result = attempts.join(" → ");
+  if (ok) console.log(`${result} ${url}`);
+  else failures.push(`${url} (${[...urls.get(url)].join(", ")}) — ${result}`);
 }
 
 if (failures.length > 0) {
