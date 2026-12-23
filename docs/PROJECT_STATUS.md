@@ -1,6 +1,6 @@
 # 公開項目狀態 / Public project status
 
-本頁記錄作品集的公開入口。Anisonary 和 Wallpect 提供網站及原始碼。
+本頁記錄作品集的公開入口。Anisonary 和 Wallpect 提供網站及原始碼，搭手 AI 提供公開網站。
 
 ## 狀態定義
 
@@ -12,10 +12,11 @@
 
 ## 已核對項目
 
-| 項目      | 展示方式     | 網站／成熟度         | 公開入口                                                                             |
-| --------- | ------------ | -------------------- | ------------------------------------------------------------------------------------ |
-| Anisonary | 網站與原始碼 | Live；已審閱靜態目錄 | [網站](https://anisonary.k-y.cc/) · [GitHub](https://github.com/kyeunga25/anisonary) |
-| Wallpect  | 網站與原始碼 | Live；瀏覽器本機工具 | [網站](https://wallpect.k-y.cc/) · [GitHub](https://github.com/kyeunga25/wallpect)   |
+| 項目      | 展示方式     | 網站／成熟度             | 公開入口                                                                             |
+| --------- | ------------ | ------------------------ | ------------------------------------------------------------------------------------ |
+| Anisonary | 網站與原始碼 | Live；已審閱靜態目錄     | [網站](https://anisonary.k-y.cc/) · [GitHub](https://github.com/kyeunga25/anisonary) |
+| Wallpect  | 網站與原始碼 | Live；瀏覽器本機工具     | [網站](https://wallpect.k-y.cc/) · [GitHub](https://github.com/kyeunga25/wallpect)   |
+| 搭手 AI   | 網站         | Live；中小企營運服務介紹 | [網站](https://daap.k-y.cc/)                                                         |
 
 ## 主要項目與近期進展
 
@@ -35,6 +36,10 @@
 [v0.4.0 Release](https://github.com/kyeunga25/wallpect/releases/tag/v0.4.0) ·
 [使用與功能文件](https://github.com/kyeunga25/wallpect/blob/main/README.md)。
 
+### 搭手 AI
+
+展示香港中小企如何整理報價、訊息和網店訂單。公開入口只代表項目網站可瀏覽。
+
 ## 更新規則
 
 更新作品集前，核對公開網站或產品介紹的網址、內容與存取狀態。若作品提供公開原始碼，
@@ -42,4 +47,10 @@
 
 ## English summary
 
-Anisonary and Wallpect both link to their live sites and public repositories.
+Anisonary and Wallpect both link to their live sites and public repositories. 搭手 AI links to its public site.
+
+## 過往實作 / Archive
+
+[過往實作](../archive.html) 保留 AisleStage、RigStage、StudyMix AI 的畫面及 Personal Space 的發行紀錄。這些項目已暫停或結束，僅供回顧。模擬測試未驗證真實模型輸出。SSIME 提供兩個流動平台的程式碼，BT-App 和 SuperMall 為 Fork。
+
+Earlier projects are documented through screenshots, source or releases. Archive is a portfolio label, independent of GitHub repository settings.
