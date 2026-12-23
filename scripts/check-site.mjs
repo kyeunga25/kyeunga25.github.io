@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const htmlFiles = ["index.html", "404.html"];
+const htmlFiles = ["index.html", "archive.html", "404.html"];
 
 function assert(condition, message) {
   if (!condition) {
@@ -112,8 +112,8 @@ const projectCards = [
 ].map((match) => match[0]);
 
 assert(
-  projectCards.length === 2,
-  `index.html must contain exactly 2 unified project cards; found ${projectCards.length}`,
+  projectCards.length === 3,
+  `index.html must contain exactly 3 unified project cards; found ${projectCards.length}`,
 );
 
 for (const card of projectCards) {
@@ -133,20 +133,23 @@ for (const card of projectCards) {
 }
 
 const projectStatus = await read("docs/PROJECT_STATUS.md");
-for (const name of ["Anisonary", "Wallpect"]) {
-  const card = projectCards.find((entry) => entry.includes(`<h3>${name}</h3>`));
+for (const [name, slug, hasSource] of [
+  ["Anisonary", "anisonary", true],
+  ["Wallpect", "wallpect", true],
+  ["搭手 AI", "daap", false],
+]) {
+  const card = projectCards.find((entry) => entry.includes(`>${name}</h3>`));
   assert(card, `Missing ${name} card`);
-  const slug = name.toLowerCase();
   const site = `https://${slug}.k-y.cc/`;
-  const repo = `https://github.com/kyeunga25/${slug}`;
+  const sources = hasSource ? [`https://github.com/kyeunga25/${slug}`] : [];
   const destinations = [...card.matchAll(/href="([^"]+)"/g)].map(
     (match) => match[1],
   );
   assert(
-    JSON.stringify(destinations) === JSON.stringify([site, site, repo]),
+    JSON.stringify(destinations) === JSON.stringify([site, site, ...sources]),
     `Check ${name} destinations`,
   );
-  for (const url of [site, repo])
+  for (const url of [site, ...sources])
     assert(
       projectStatus.includes(`](${url})`),
       `Missing ${name} project status link`,
@@ -229,6 +232,13 @@ for (const relativePath of htmlFiles) {
       await exists(localPath),
       `${relativePath} references missing local file ${cleanReference}`,
     );
+    const fragment = reference.split("#")[1];
+    if (fragment && localPath.endsWith(".html")) {
+      assert(
+        (await read(localPath)).includes(`id="${fragment}"`),
+        `Missing anchor: ${reference}`,
+      );
+    }
     checkedReferences += 1;
   }
 }

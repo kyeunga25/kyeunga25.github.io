@@ -69,7 +69,7 @@ test("reports persistent resets and does not retry certificate errors", async ()
   });
 });
 
-test("only current projects appear in public pages", async () => {
+test("archive is separate from live work and retired hosts stay unlinked", async () => {
   const [html, status] = await Promise.all(
     ["index.html", "docs/PROJECT_STATUS.md"].map((path) =>
       readFile(new URL("../" + path, import.meta.url), "utf8"),
@@ -77,17 +77,52 @@ test("only current projects appear in public pages", async () => {
   );
   assert.doesNotMatch(
     html + status,
-    /personal[ -]space|space\.k-y\.cc|aislestage|rigstage|studymix/i,
+    /https?:\/\/(?:space|aislestage|rigstage|studymix|daas)\.k-y\.cc/i,
+  );
+  const archive = html.slice(
+    html.indexOf('id="archive"'),
+    html.indexOf("</main>"),
+  );
+  for (const title of [
+    "Personal Space",
+    "RigStage",
+    "AisleStage",
+    "StudyMix AI",
+  ])
+    assert.ok(archive.includes(`<h3>${title}</h3>`));
+  assert.doesNotMatch(archive, /is-live/);
+  const selected = html.slice(
+    html.indexOf('id="projects"'),
+    html.indexOf('class="panel tools-panel"'),
   );
   assert.deepEqual(
-    [
-      ...html
-        .slice(
-          html.indexOf('id="projects"'),
-          html.indexOf('class="panel tools-panel"'),
-        )
-        .matchAll(/<h3>(.*?)<\/h3>/g),
-    ].map((match) => match[1]),
-    ["Anisonary", "Wallpect"],
+    [...selected.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map((match) => match[1]),
+    ["Anisonary", "Wallpect", "搭手 AI"],
+  );
+  assert.ok(selected.includes('src="assets/project-daap.jpg"'));
+  assert.equal(html.match(/href="https:\/\/daap\.k-y\.cc\/"/g)?.length, 2);
+  assert.doesNotMatch(html, /class="panel business"/);
+});
+
+test("case studies have local screenshots, distinct anchors and public references", async () => {
+  const [home, archive, map] = await Promise.all(
+    ["index.html", "archive.html", "sitemap.xml"].map((file) =>
+      readFile(new URL("../" + file, import.meta.url), "utf8"),
+    ),
+  );
+  assert.ok(map.includes("<loc>https://k-y.cc/archive.html</loc>"));
+  assert.doesNotMatch(
+    archive,
+    /https?:\/\/(?:space|aislestage|rigstage|studymix)\.k-y\.cc/i,
+  );
+  for (const slug of ["aislestage", "rigstage", "studymix", "personal-space"]) {
+    assert.ok(home.includes(`href="archive.html#${slug}"`));
+    assert.equal(archive.split(`id="${slug}"`).length, 2);
+    const section = archive.split(`id="${slug}"`)[1].split("</article>")[0];
+    assert.match(section, /<img\s[^>]*src="assets\//);
+    assert.ok(section.includes('<p lang="en">'));
+  }
+  assert.ok(
+    archive.includes('href="https://github.com/kyeunga25/personal-space"'),
   );
 });

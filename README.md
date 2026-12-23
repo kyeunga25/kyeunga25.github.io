@@ -33,20 +33,21 @@ application backend、database、analytics、cookies、表單、付款或 runtim
 
 ## Repository 結構
 
-| 路徑                           | 用途                                                    |
-| ------------------------------ | ------------------------------------------------------- |
-| `index.html`                   | 首頁內容、SEO 與 structured data                        |
-| `styles.css`                   | 響應式視覺、keyboard focus、reduced motion 與高對比支援 |
-| `404.html`                     | GitHub Pages 自訂錯誤頁                                 |
-| `assets/`                      | 已核對、可公開展示的圖片與 favicon                      |
-| `robots.txt`, `sitemap.xml`    | 搜尋引擎指引                                            |
-| `CNAME`, `.nojekyll`           | custom domain 及純靜態發布設定                          |
-| `scripts/`                     | 本機／CI 結構、連結及公開安全檢查                       |
-| `docs/PROJECT_STATUS.md`       | 公開項目狀態及證據規則                                  |
-| `docs/SELF_HOSTING.md`         | 自部署到自己的 GitHub Pages 的完整步驟                  |
-| `docs/DEPLOYMENT.md`           | 維護者發布、production 驗證及回滾流程                   |
-| `docs/SECURITY_AND_PRIVACY.md` | 公開 repository 的私隱與安全邊界                        |
-| `docs/TECHNOLOGY.md`           | 技術、AI 使用及來源說明                                 |
+| 路徑                           | 用途                                                      |
+| ------------------------------ | --------------------------------------------------------- |
+| `index.html`                   | 首頁內容、SEO 與 structured data                          |
+| `archive.html`                 | [過往實作](archive.html) 的流程、版本、示範畫面和測試範圍 |
+| `styles.css`                   | 響應式視覺、keyboard focus、reduced motion 與高對比支援   |
+| `404.html`                     | GitHub Pages 自訂錯誤頁                                   |
+| `assets/`                      | 已核對、可公開展示的圖片與 favicon                        |
+| `robots.txt`, `sitemap.xml`    | 搜尋引擎指引                                              |
+| `CNAME`, `.nojekyll`           | custom domain 及純靜態發布設定                            |
+| `scripts/`                     | 本機／CI 結構、連結及公開安全檢查                         |
+| `docs/PROJECT_STATUS.md`       | 公開項目狀態及證據規則                                    |
+| `docs/SELF_HOSTING.md`         | 自部署到自己的 GitHub Pages 的完整步驟                    |
+| `docs/DEPLOYMENT.md`           | 維護者發布、production 驗證及回滾流程                     |
+| `docs/SECURITY_AND_PRIVACY.md` | 公開 repository 的私隱與安全邊界                          |
+| `docs/TECHNOLOGY.md`           | 技術、AI 使用及來源說明                                   |
 
 ## 本機預覽與檢查
 
@@ -61,6 +62,8 @@ npm run preview
 
 然後開啟 <http://localhost:4173/>。發布前另需以 desktop 及 390 px mobile
 viewport 檢查首屏、`#projects` 導覽、外部連結、console 及水平溢出。
+
+新增頁面首次發布前，可在預覽服務運行時另開終端執行 `npm run check:links -- --preview-port=4173`。此模式只把主站連結指向本機，其餘外部連結照常檢查。發布後再用不帶參數的指令核對正式網址。
 
 ## 自部署摘要
 

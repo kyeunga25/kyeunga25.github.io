@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>過往實作 · Project archive — Ken Yeung</title>
+    <meta
+      name="description"
+      content="AisleStage、RigStage、StudyMix AI 和 Personal Space 的工作流程、版本、示範畫面和測試範圍。"
+    />
+    <link rel="canonical" href="https://k-y.cc/archive.html" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=20261223-02" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到內容</a>
+
+    <div class="page-shell">
+      <span class="site-music-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 28">
+          <path class="site-music-beam" d="M14 7v14M14 9l16-4v13" />
+          <ellipse class="site-music-head" cx="10.5" cy="22" rx="4" ry="3" />
+          <ellipse class="site-music-head" cx="26.5" cy="19" rx="4" ry="3" />
+        </svg>
+      </span>
+
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="Ken Yeung home">
+          <svg class="brand-butterfly" viewBox="0 0 34 24" aria-hidden="true">
+            <path
+              d="M16.8 11.8C13.4 3.8 6.5 1.6 3.2 4.2c-3.4 2.7.7 7.5 11.2 9.2-5.7 1.4-7.4 5.1-5 7.1 2.1 1.8 6.6-.7 7.8-6.4"
+            />
+            <path
+              d="M17.2 11.8c3.4-8 10.3-10.2 13.6-7.6 3.4 2.7-.7 7.5-11.2 9.2 5.7 1.4 7.4 5.1 5 7.1-2.1 1.8-6.6-.7-7.8-6.4"
+            />
+            <path d="M17 10.5v5.8M14.9 8.2 17 10.5l2.1-2.3" />
+          </svg>
+          <span>Ken Yeung</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="/#projects">Projects</a>
+          <a href="/#archive">Archive</a>
+          <a
+            href="https://github.com/kyeunga25"
+            target="_blank"
+            rel="me noopener noreferrer"
+            >GitHub</a
+          >
+        </nav>
+      </header>
+
+      <main id="main-content" class="casebook">
+        <div class="panel case-intro">
+          <span class="case-label" lang="en">Project archive</span>
+          <h1>過往實作</h1>
+          <p>
+            從商品素材到音訊改編，四個已暫停或結束的項目。點選圖片可查看原圖。
+          </p>
+          <p lang="en">
+            Four past projects, with workflow notes and original screens. Select
+            an image for a closer look.
+          </p>
+          <nav aria-label="項目索引">
+            <a href="#aislestage">01　AisleStage</a
+            ><a href="#rigstage">02　RigStage</a
+            ><a href="#studymix">03　StudyMix AI</a
+            ><a href="#personal-space">04　Personal Space</a>
+          </nav>
+        </div>
+        <article class="panel case" id="aislestage">
+          <div class="case-copy">
+            <span class="case-label">01　/　商品素材製作</span>
+            <h2 lang="en">AisleStage</h2>
+            <small>v0.6.0 · 原始碼 / Source</small>
+            <p>
+              同一張商品相片，要輸出正方形、直向和限時動態三個版本。最重要的是每個版本都使用已核實的價格和文案。
+            </p>
+            <ol>
+              <li>在工作台放入商品相片，填寫中英文名稱、售價和推廣文字。</li>
+              <li>
+                Campaign Agent 檢查必填資料和圖片，列出 1:1、4:5、9:16
+                三個版面，等待使用者批准。
+              </li>
+              <li>
+                以固定版面合成圖片，逐張預覽後匯出。代理不會自行添加宣傳說法或刊登廣告。
+              </li>
+            </ol>
+            <p lang="en">
+              The Campaign Agent checks the brief and proposes three layouts. A
+              person approves the plan before the renderer places the product
+              photo and verified copy. Publishing stays manual.
+            </p>
+          </div>
+          <div class="case-gallery">
+            <a href="assets/project-aislestage.jpg"
+              ><img
+                alt="AisleStage · 輸入商品資料"
+                src="assets/project-aislestage.jpg"
+                width="1536"
+                height="720"
+                loading="eager"
+                decoding="async"
+              /><span
+                >輸入商品資料 · <span lang="en">Campaign brief</span> ↗</span
+              ></a
+            ><a href="assets/campaign-review.png"
+              ><img
+                alt="AisleStage · 檢查及批准"
+                src="assets/campaign-review.png"
+                width="410"
+                height="520"
+                loading="eager"
+                decoding="async"
+              /><span>檢查及批准 · <span lang="en">Approval</span> ↗</span></a
+            ><a href="assets/campaign-formats.png"
+              ><img
+                alt="AisleStage · 三種輸出比例"
+                src="assets/campaign-formats.png"
+                width="1290"
+                height="530"
+                loading="eager"
+                decoding="async"
+              /><span
+                >三種輸出比例 · <span lang="en">Three formats</span> ↗</span
+              ></a
+            >
+          </div>
+        </article>
+        <article class="panel case" id="rigstage">
+          <div class="case-copy">
+            <span class="case-label">02　/　電腦配置與 3D 預覽</span>
+            <h2 lang="en">RigStage</h2>
+            <small>v1.1.0 · 原始碼 / Source</small>
+            <p>
+              裝機時，畫面看似放得下的零件也可能互不相容。我把規格檢查與模型預覽分開，讓使用者知道每個判斷的依據。
+            </p>
+            <ol>
+              <li>從產品目錄挑選零件，加入可儲存的裝機清單。</li>
+              <li>
+                按規格檢查相容性，查看衝突原因，再換件比較。只有通過審核的模型才用於預覽。
+              </li>
+              <li>
+                以模擬任務測試重試、GLB
+                檔案檢查和人工審核。畫面使用示範資料，未驗證真實 AI 生成。
+              </li>
+            </ol>
+            <p lang="en">
+              The builder explains compatibility using component specifications.
+              Reviewed 3D models illustrate the build. Simulated jobs tested
+              retries, GLB validation and human approval.
+            </p>
+          </div>
+          <div class="case-gallery">
+            <a href="assets/rig-builder.jpg"
+              ><img
+                alt="RigStage · 試配零件及查看規則"
+                src="assets/rig-builder.jpg"
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              /><span
+                >試配零件及查看規則 · <span lang="en">Builder</span> ↗</span
+              ></a
+            ><a href="assets/rig-review.jpg"
+              ><img
+                alt="RigStage · 審核模型檔案"
+                src="assets/rig-review.jpg"
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              /><span
+                >審核模型檔案 · <span lang="en">Asset review</span> ↗</span
+              ></a
+            >
+          </div>
+        </article>
+        <article class="panel case" id="studymix">
+          <div class="case-copy">
+            <span class="case-label">03　/　私人音訊工作區</span>
+            <h2 lang="en">StudyMix AI</h2>
+            <small>早期原型 / Early MVP</small>
+            <p>
+              這個原型探索如何把一段獲授權的錄音改編成適合專注聆聽的純音樂，同時保留原曲的主旋律。
+            </p>
+            <ol>
+              <li>在裝置上預聽錄音，選取片段，確認錄音和樂曲的使用權。</li>
+              <li>
+                選擇鋼琴、音樂盒等風格。兩張歷史畫面分別展示三種和五種風格的介面。
+              </li>
+              <li>
+                用合成音訊測試工作狀態和私人播放清單。樂器能否穩定接替人聲旋律，仍需真實音訊試聽驗證。
+              </li>
+            </ol>
+            <p lang="en">
+              The prototype lets listeners preview a clip and choose an
+              instrumental style. Synthetic audio tested job handling and
+              playlists. The screens do not demonstrate melody preservation.
+            </p>
+          </div>
+          <div class="case-gallery">
+            <a href="assets/project-studymix.jpg"
+              ><img
+                alt="StudyMix AI · 初期選段及風格介面"
+                src="assets/project-studymix.jpg"
+                width="1000"
+                height="650"
+                loading="lazy"
+                decoding="async"
+              /><span
+                >初期選段及風格介面 ·
+                <span lang="en">Three presets</span> ↗</span
+              ></a
+            ><a href="assets/study-styles.png"
+              ><img
+                alt="StudyMix AI · 擴充後的風格選擇"
+                src="assets/study-styles.png"
+                width="1586"
+                height="992"
+                loading="lazy"
+                decoding="async"
+              /><span
+                >擴充後的風格選擇 · <span lang="en">Five presets</span> ↗</span
+              ></a
+            >
+          </div>
+        </article>
+        <article class="panel case" id="personal-space">
+          <div class="case-copy">
+            <span class="case-label">04　/　雙語內容發佈</span>
+            <h2 lang="en">Personal Space</h2>
+            <small>v0.8.0 · 發行版 / Release</small>
+            <p>
+              公開閱讀和私人編輯分開運作。編輯者可以先整理筆記、文章和外部來源，再決定哪些內容可以發佈。
+            </p>
+            <ol>
+              <li>在 Studio 編輯 Markdown 草稿，核對修訂記錄和儲存狀態。</li>
+              <li>
+                組合選輯，發佈前重新檢查來源權利，保存當次審閱的署名資料。
+              </li>
+              <li>
+                發佈後，圖片依照內容狀態顯示。若來源權利撤回，公開頁會停用相關內容。
+              </li>
+            </ol>
+            <p lang="en">
+              Editors draft bilingual posts in Studio and verify permissions
+              before publishing an edition. Public media follows the publication
+              state, and withdrawn permissions stop affected material from
+              appearing.
+            </p>
+            <p>
+              <a href="https://github.com/kyeunga25/personal-space"
+                >GitHub 原始碼 ↗</a
+              >　<a
+                href="https://github.com/kyeunga25/personal-space/releases/tag/v0.8.0"
+                >v0.8.0 Release ↗</a
+              >
+            </p>
+          </div>
+          <div class="case-gallery">
+            <a href="assets/project-personal-space.webp"
+              ><img
+                alt="Personal Space · 讀者瀏覽筆記、文章與選輯"
+                src="assets/project-personal-space.webp"
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              /><span
+                >讀者瀏覽筆記、文章與選輯 ·
+                <span lang="en">Public reading view</span> ↗</span
+              ></a
+            >
+          </div>
+        </article>
+        <section class="panel case-links">
+          <h2>程式碼與開發指引</h2>
+          <p>
+            我把代理可修改的範圍、測試步驟和提交前的檢查寫進項目指引。<a
+              href="https://github.com/kyeunga25/kyeunga25/blob/main/codex/AGENTS.example.md"
+              >Codex 指引範例 / Agent guidelines ↗</a
+            >
+          </p>
+          <p>
+            中文輸入法 / SSIME　<a
+              href="https://github.com/kyeunga25/SSIME_Android"
+              >Android</a
+            >
+            · <a href="https://github.com/kyeunga25/SSIME_ios">iOS</a>
+          </p>
+          <p>
+            衍生項目 / Forks　<a href="https://github.com/kyeunga25/BT-App"
+              >BT-App</a
+            >
+            ·
+            <a href="https://github.com/kyeunga25/CSCI3100-Project-SuperMall"
+              >SuperMall</a
+            >
+          </p>
+          <a href="/#projects">← 返回精選作品 / Selected projects</a>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <span class="footer-spark" aria-hidden="true">✧</span>
+        <span>k-y.cc</span>
+        <span class="julia-card-guitar" aria-hidden="true">
+          <svg viewBox="0 0 96 36">
+            <path class="les-paul-head" d="M2 11l11 2v7L2 22l3-6Z" />
+            <path class="les-paul-neck" d="m12 14 51 1v6l-51-2Z" />
+            <path
+              class="les-paul-body"
+              d="M60 13c4-1 6-3 7-6 1-3 4-4 7-3l-1 7c9-1 17 3 19 10 2 8-5 14-15 14s-18-4-19-11c-1-4 1-8 5-10Z"
+            />
+            <path class="les-paul-pickguard" d="m64 16 10-2 5 15-12-2Z" />
+            <rect
+              class="les-paul-pickup"
+              x="68"
+              y="14"
+              width="4.5"
+              height="12"
+              rx="1"
+            />
+            <rect
+              class="les-paul-pickup"
+              x="76"
+              y="15"
+              width="4.5"
+              height="12"
+              rx="1"
+            />
+            <path class="les-paul-strings" d="M5 15.5 84 19M5 17.5 84 21" />
+            <path class="les-paul-bridge" d="m83 16-1 13" />
+            <circle class="les-paul-knob" cx="84" cy="24" r="1.2" />
+            <circle class="les-paul-knob" cx="88" cy="23" r="1.2" />
+            <circle class="les-paul-knob" cx="84" cy="28" r="1.2" />
+            <circle class="les-paul-knob" cx="88" cy="27" r="1.2" />
+          </svg>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>

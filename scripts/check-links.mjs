@@ -7,6 +7,7 @@ import { probeLink } from "./link-probe.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceFiles = [
   "index.html",
+  "archive.html",
   "README.md",
   "docs/DEPLOYMENT.md",
   "docs/PROJECT_STATUS.md",
@@ -28,6 +29,15 @@ function addUrl(url, source) {
   urls.get(url).add(source);
 }
 const failures = [];
+const preview = process.argv
+  .find((arg) => arg.startsWith("--preview-port="))
+  ?.split("=")[1];
+if (
+  preview !== undefined &&
+  (!/^[1-9]\d{0,4}$/.test(preview) || Number(preview) > 65535)
+) {
+  throw new Error("Expected a local preview port");
+}
 
 for (const source of sources) {
   for (const match of source.contents.matchAll(/href="(https:[^"]+)"/g)) {
@@ -58,9 +68,15 @@ for (const source of sources) {
 }
 
 for (const url of [...urls.keys()].sort()) {
-  const { ok, attempts } = await probeLink(url);
+  const target = new URL(url);
+  if (preview && target.origin === "https://k-y.cc") {
+    target.protocol = "http:";
+    target.hostname = "127.0.0.1";
+    target.port = preview;
+  }
+  const { ok, attempts } = await probeLink(target.href);
   const result = attempts.join(" → ");
-  if (ok) console.log(`${result} ${url}`);
+  if (ok) console.log(`${result} ${target.href}`);
   else failures.push(`${url} (${[...urls.get(url)].join(", ")}) — ${result}`);
 }
 
@@ -69,5 +85,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  `External link checks passed for ${urls.size} URLs across ${sourceFiles.length} source files.`,
+  `${preview ? "Preview and external" : "External"} link checks passed for ${urls.size} URLs across ${sourceFiles.length} source files.`,
 );

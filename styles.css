@@ -221,7 +221,7 @@ svg {
     "project elsewhere";
   grid-template-rows:
     minmax(190px, 270px)
-    minmax(242px, 360px)
+    minmax(242px, 382px)
     minmax(128px, 180px);
   align-content: start;
   gap: 18px;
@@ -616,7 +616,7 @@ svg {
   display: grid;
   flex: 1 1 0;
   grid-template-columns: 1fr;
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 10px;
   min-height: 0;
   padding-top: 14px;
@@ -626,7 +626,7 @@ svg {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(116px, 41%) minmax(0, 1fr);
+  grid-template-columns: minmax(116px, 35%) minmax(0, 1fr);
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -1220,8 +1220,8 @@ svg {
   .dashboard {
     grid-template-rows:
       154px
-      314px
-      122px;
+      348px
+      144px;
     gap: 12px;
     width: min(1440px, calc(100% - 32px));
     padding: 12px 0;
@@ -1296,7 +1296,6 @@ svg {
   }
 
   .project-showcase {
-    grid-template-rows: repeat(2, minmax(0, 1fr));
     gap: 8px;
     padding-top: 8px;
   }
@@ -1419,7 +1418,8 @@ svg {
       "interests"
       "project"
       "tools"
-      "elsewhere";
+      "elsewhere"
+      "history";
     grid-template-rows: auto;
     align-content: normal;
     width: min(620px, calc(100% - 28px));
@@ -1449,31 +1449,22 @@ svg {
 
   .project-showcase {
     flex: 1 1 auto;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto;
+    grid-auto-rows: auto;
     gap: 12px;
   }
 
   .project-card {
-    display: flex;
-    min-height: 0;
-    flex-direction: column;
+    grid-template-columns: 40% minmax(0, 1fr);
   }
-
   .project-media {
-    flex: 0 0 auto;
-    aspect-ratio: 16 / 9;
-    border-right: 0;
-    border-bottom: 1px solid #d4dbc7;
+    position: relative;
   }
-
   .project-media img {
-    height: 100%;
+    position: absolute;
+    inset: 0;
   }
 
   .project-card-body {
-    flex: 1 1 auto;
-    justify-content: flex-start;
     padding: 14px;
   }
 
@@ -1547,6 +1538,16 @@ svg {
   }
 }
 
+@media (max-width: 600px) {
+  .project-card {
+    grid-template-columns: 1fr;
+  }
+  .project-media {
+    aspect-ratio: 16/9;
+    border-right: 0;
+    border-bottom: 1px solid #d4dbc7;
+  }
+}
 @media (max-width: 480px) {
   .site-nav {
     gap: 14px;
@@ -1583,14 +1584,6 @@ svg {
 
   .interest-list {
     grid-template-columns: 1fr;
-  }
-
-  .project-showcase {
-    grid-template-columns: 1fr;
-  }
-
-  .project-card {
-    min-height: 0;
   }
 
   .project-card-body {
@@ -1656,5 +1649,280 @@ svg {
 
   .panel {
     box-shadow: none;
+  }
+}
+
+.history {
+  grid-column: 1/-1;
+  padding: clamp(20px, 2.2vw, 32px);
+}
+.history h2,
+.history h3 {
+  margin: 4px 0;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.history p {
+  margin: 5px 0;
+  color: #4c5c41;
+  line-height: 1.55;
+  font-size: 0.93rem;
+}
+.history small {
+  color: var(--blue-dark);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+}
+.history a {
+  color: #536928;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.records,
+.work-notes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.records article {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #d3dcc5;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #fafbf4;
+}
+.records img {
+  width: 100%;
+  display: block;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-bottom: 1px solid #d3dcc5;
+}
+.records article > div {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: 16px;
+  flex: 1;
+}
+.records p {
+  font-size: 0.86rem;
+  margin-bottom: 16px;
+}
+.records div > a,
+.work-notes a {
+  font-size: 0.86rem;
+  margin-top: auto;
+}
+.history a:hover {
+  color: var(--ink);
+}
+.work-notes {
+  grid-template-columns: 1.5fr 1fr;
+  border-top: 1px solid var(--panel-border);
+  padding-top: 18px;
+}
+@media (max-width: 1100px) {
+  .records {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 920px) {
+  .work-notes {
+    grid-template-columns: 1fr;
+  }
+  .history {
+    grid-area: history;
+  }
+}
+@media (max-width: 600px) {
+  .records {
+    grid-template-columns: 1fr;
+  }
+  .site-header {
+    flex-wrap: wrap;
+    padding-block: 8px;
+  }
+  .site-nav {
+    gap: 10px;
+    font-size: 0.82rem;
+  }
+  .brand {
+    font-size: 1rem;
+    gap: 6px;
+  }
+  .site-header .brand-butterfly {
+    width: 20px;
+  }
+}
+@media (max-width: 390px) {
+  .site-header {
+    justify-content: center;
+    gap: 0 28px;
+    padding-inline: 24px;
+  }
+  .site-nav a {
+    padding-block: 8px;
+  }
+  .site-nav a::after {
+    bottom: 4px;
+  }
+}
+
+.casebook {
+  width: min(1200px, calc(100% - 40px));
+  margin: 32px auto;
+  display: grid;
+  gap: 24px;
+  line-height: 1.7;
+}
+.casebook .panel {
+  padding: clamp(20px, 3.2vw, 44px);
+  scroll-margin-top: 16px;
+}
+.casebook h1,
+.casebook h2 {
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 10px 0;
+  font-weight: 800;
+}
+.casebook h1 {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+}
+.casebook h2 {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+}
+.casebook a {
+  color: #4a6028;
+  text-underline-offset: 4px;
+  font-weight: 650;
+}
+.casebook a:hover {
+  color: var(--ink);
+}
+.case-label {
+  font-weight: 750;
+  color: #5c7228;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.case-intro {
+  background:
+    linear-gradient(100deg, #fffef8 40%, #fffef8d9 65%, #fffef822),
+    url("assets/anime-sky.webp") center 56% / cover;
+}
+.case-intro p {
+  margin: 4px 0;
+  max-width: 64ch;
+}
+.case-intro nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+.case-intro nav a {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 9px 16px;
+  text-decoration: none;
+  font-size: 0.93rem;
+}
+.case-intro nav a:hover {
+  background: var(--dream-yellow-soft);
+}
+.case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+}
+.case:target {
+  border-color: var(--coral);
+}
+.case-copy small {
+  font-weight: 650;
+  color: #566849;
+}
+.case-copy ol {
+  padding-left: 1.4em;
+}
+.case-copy li {
+  margin: 10px 0;
+  padding-left: 6px;
+}
+.case-copy li::marker {
+  font-weight: 800;
+  color: #647938;
+}
+.case-copy p[lang="en"] {
+  border-left: 3px solid var(--dream-yellow);
+  padding-left: 16px;
+  color: #4c5c41;
+  font-size: 0.94rem;
+}
+.case-gallery {
+  display: grid;
+  gap: 16px;
+}
+.case-gallery a {
+  display: block;
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.case-gallery img {
+  border: 1px solid #d3dcc5;
+  border-radius: 11px;
+  width: 100%;
+  height: auto;
+  margin-bottom: 6px;
+}
+#aislestage .case-gallery {
+  grid-template-columns: 1fr 3fr;
+}
+#aislestage .case-gallery a:first-child {
+  grid-column: 1/-1;
+}
+.case-links h2 {
+  font-size: 1.5rem;
+}
+@media (max-width: 850px) {
+  .case {
+    grid-template-columns: 1fr;
+  }
+  .casebook {
+    width: min(680px, calc(100% - 28px));
+    margin: 18px auto;
+    gap: 16px;
+  }
+  .case-intro {
+    background:
+      linear-gradient(#fffef8f2, #fffef8ce),
+      url("assets/anime-sky.webp") center/cover;
+  }
+}
+@media (max-width: 520px) {
+  .case-intro nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .case-intro nav a {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+  #aislestage .case-gallery {
+    grid-template-columns: 1fr;
+  }
+  #aislestage .case-gallery a:nth-child(2) {
+    max-width: 210px;
   }
 }
