@@ -1,6 +1,6 @@
 # k-y.cc — Personal Dashboard
 
-[k-y.cc](https://k-y.cc/) 是一個英文為主的個人 homepage、professional dashboard
+[k-y.cc](https://k-y.cc/) 是一個繁體中文為主、提供簡體中文和英文的個人 homepage、professional dashboard
 及 portfolio。網站只整理可由公開 repository、release、production route 及 access
 狀態核對的工作，不把 preview、草稿或本機功能描述為已發布產品。
 
@@ -33,21 +33,21 @@ application backend、database、analytics、cookies、表單、付款或 runtim
 
 ## Repository 結構
 
-| 路徑                           | 用途                                                      |
-| ------------------------------ | --------------------------------------------------------- |
-| `index.html`                   | 首頁內容、SEO 與 structured data                          |
-| `archive.html`                 | [過往實作](archive.html) 的流程、版本、示範畫面和測試範圍 |
-| `styles.css`                   | 響應式視覺、keyboard focus、reduced motion 與高對比支援   |
-| `404.html`                     | GitHub Pages 自訂錯誤頁                                   |
-| `assets/`                      | 已核對、可公開展示的圖片與 favicon                        |
-| `robots.txt`, `sitemap.xml`    | 搜尋引擎指引                                              |
-| `CNAME`, `.nojekyll`           | custom domain 及純靜態發布設定                            |
-| `scripts/`                     | 本機／CI 結構、連結及公開安全檢查                         |
-| `docs/PROJECT_STATUS.md`       | 公開項目狀態及證據規則                                    |
-| `docs/SELF_HOSTING.md`         | 自部署到自己的 GitHub Pages 的完整步驟                    |
-| `docs/DEPLOYMENT.md`           | 維護者發布、production 驗證及回滾流程                     |
-| `docs/SECURITY_AND_PRIVACY.md` | 公開 repository 的私隱與安全邊界                          |
-| `docs/TECHNOLOGY.md`           | 技術、AI 使用及來源說明                                   |
+| 路徑                           | 用途                                                              |
+| ------------------------------ | ----------------------------------------------------------------- |
+| `index.html`                   | 首頁內容、SEO 與 structured data                                  |
+| `archive.html`                 | [過往實作](archive.html) 的流程、版本、原版畫面、互動展示及程式碼 |
+| `styles.css`                   | 響應式視覺、keyboard focus、reduced motion 與高對比支援           |
+| `404.html`                     | GitHub Pages 自訂錯誤頁                                           |
+| `assets/`                      | 已核對、可公開展示的圖片與 favicon                                |
+| `robots.txt`, `sitemap.xml`    | 搜尋引擎指引                                                      |
+| `CNAME`, `.nojekyll`           | custom domain 及純靜態發布設定                                    |
+| `scripts/`                     | 本機／CI 結構、連結及公開安全檢查                                 |
+| `docs/PROJECT_STATUS.md`       | 公開項目狀態及證據規則                                            |
+| `docs/SELF_HOSTING.md`         | 自部署到自己的 GitHub Pages 的完整步驟                            |
+| `docs/DEPLOYMENT.md`           | 維護者發布、production 驗證及回滾流程                             |
+| `docs/SECURITY_AND_PRIVACY.md` | 公開 repository 的私隱與安全邊界                                  |
+| `docs/TECHNOLOGY.md`           | 技術、AI 使用及來源說明                                           |
 
 ## 本機預覽與檢查
 

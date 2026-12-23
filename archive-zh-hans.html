@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>项目复盘 — Ken Yeung</title>
+    <meta name="description" content="四个项目的工作流、版本及测试范围。" />
+    <link rel="canonical" href="https://k-y.cc/archive-zh-hans.html" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=20261223-04" />
+    <link
+      rel="alternate"
+      hreflang="zh-Hant"
+      href="https://k-y.cc/archive.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://k-y.cc/archive-zh-hans.html"
+    />
+    <link rel="alternate" hreflang="en" href="https://k-y.cc/archive-en.html" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到内容</a>
+
+    <div class="page-shell">
+      <span class="site-music-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 28">
+          <path class="site-music-beam" d="M14 7v14M14 9l16-4v13" />
+          <ellipse class="site-music-head" cx="10.5" cy="22" rx="4" ry="3" />
+          <ellipse class="site-music-head" cx="26.5" cy="19" rx="4" ry="3" />
+        </svg>
+      </span>
+
+      <header class="site-header">
+        <a class="brand" href="zh-hans.html" aria-label="Ken Yeung 首页">
+          <svg class="brand-butterfly" viewBox="0 0 34 24" aria-hidden="true">
+            <path
+              d="M16.8 11.8C13.4 3.8 6.5 1.6 3.2 4.2c-3.4 2.7.7 7.5 11.2 9.2-5.7 1.4-7.4 5.1-5 7.1 2.1 1.8 6.6-.7 7.8-6.4"
+            />
+            <path
+              d="M17.2 11.8c3.4-8 10.3-10.2 13.6-7.6 3.4 2.7-.7 7.5-11.2 9.2 5.7 1.4 7.4 5.1 5 7.1-2.1 1.8-6.6-.7-7.8-6.4"
+            />
+            <path d="M17 10.5v5.8M14.9 8.2 17 10.5l2.1-2.3" />
+          </svg>
+          <span>Ken Yeung</span>
+        </a>
+
+        <nav class="site-nav" aria-label="主导航">
+          <a href="zh-hans.html#projects">作品</a>
+          <a href="zh-hans.html#archive">复盘</a>
+          <a
+            href="https://github.com/kyeunga25"
+            target="_blank"
+            rel="me noopener noreferrer"
+            >GitHub</a
+          >
+        </nav>
+        <nav class="locales" aria-label="语言">
+          <a lang="zh-Hant" hreflang="zh-Hant" href="archive.html">繁中</a
+          ><a
+            lang="zh-Hans"
+            hreflang="zh-Hans"
+            href="archive-zh-hans.html"
+            aria-current="page"
+            >简中</a
+          ><a lang="en" hreflang="en" href="archive-en.html">EN</a>
+        </nav>
+      </header>
+
+      <main id="main-content" class="casebook">
+        <div class="panel case-intro">
+          <span class="case-label">2026　/　Project archive</span>
+          <h1>项目复盘</h1>
+          <p>
+            原项目已暂停或结束。截图保留当时的版本，交互演示采用示例数据，刷新即可重置。
+          </p>
+          <nav aria-label="按工作方向阅读">
+            <a href="#aislestage"
+              >01　AisleStage<small>AI 产品 · 人工审批</small></a
+            ><a href="#rigstage"
+              >02　RigStage<small>前端工程 · 3D 互动</small></a
+            ><a href="#studymix"
+              >03　StudyMix AI<small>音频体验 · 异步任务</small></a
+            ><a href="#personal-space"
+              >04　Personal Space<small>全栈开发 · 内容权限</small></a
+            >
+          </nav>
+        </div>
+        <article class="panel case" id="aislestage">
+          <div class="case-copy">
+            <span class="case-label">01　/　AI 产品 · 人工审批</span>
+            <h2 lang="en">AisleStage</h2>
+            <small>v0.6.0 源代码</small>
+            <div class="archive-actions">
+              <a class="try" href="https://aislestage.k-y.cc/?lang=zh-Hans"
+                >交互演示 ↗</a
+              ><a
+                href="https://github.com/kyeunga25/project-showcase/tree/main/sites/aislestage"
+                >演示源码 ↗</a
+              >
+            </div>
+            <p>
+              一件商品要做三款宣传图，改一次价就要检查三次。我想让运营人员只需核对一份信息，仍然可以逐张检查成品。
+            </p>
+            <ol>
+              <li>在工作台放入商品照片、中英文名称、售价和推广文字。</li>
+              <li>Campaign Agent 检查缺项，列出 1:1、4:5、9:16 的版面计划。</li>
+              <li>人工批准后按固定版面合成，逐张预览，再决定是否导出。</li>
+            </ol>
+          </div>
+          <div class="case-gallery">
+            <a href="assets/project-aislestage.jpg"
+              ><img
+                alt="AisleStage · 填写商品资料"
+                src="assets/project-aislestage.jpg"
+                width="1536"
+                height="720"
+                loading="eager"
+                decoding="async"
+              /><span>填写商品资料 ↗</span></a
+            ><a href="assets/campaign-review.png"
+              ><img
+                alt="AisleStage · 检查及批准"
+                src="assets/campaign-review.png"
+                width="410"
+                height="520"
+                loading="eager"
+                decoding="async"
+              /><span>检查及批准 ↗</span></a
+            ><a href="assets/campaign-formats.png"
+              ><img
+                alt="AisleStage · 三种输出比例"
+                src="assets/campaign-formats.png"
+                width="1290"
+                height="530"
+                loading="eager"
+                decoding="async"
+              /><span>三种输出比例 ↗</span></a
+            >
+          </div>
+          <div class="retrospect">
+            <div>
+              <h3>版本演进</h3>
+              <p>
+                2026 年 6 月先做单张商品图，7 月发布 v0.5.1。8 月的 v0.6.0
+                源代码把三款比例组合成 Campaign Pack。
+              </p>
+            </div>
+            <div>
+              <h3>设计取舍</h3>
+              <p>
+                把图和文字分开处理。Agent 负责整理计划，SVG
+                版面负责放入核实过的价格和文字，让人可以追查每一句文案的来源。
+              </p>
+            </div>
+            <div>
+              <h3>验证与限制</h3>
+              <p>
+                测试时我在批准后改价，旧版本必须失效。原系统在调度前还会核对服务器上的版本。展示版只在标签页内模拟这一步。
+              </p>
+            </div>
+            <div>
+              <h3>重启时先验证</h3>
+              <p>
+                重做时会先用长商品名、缺图和多行中英文字测试裁切，再考虑增加版面。
+              </p>
+            </div>
+          </div>
+          <div class="case-end">
+            <a href="#main-content">↑ 返回索引</a
+            ><a href="archive-en.html#aislestage" lang="en">English</a
+            ><a href="archive.html#aislestage" lang="zh-Hant">繁中</a>
+          </div>
+        </article>
+        <article class="panel case" id="rigstage">
+          <div class="case-copy">
+            <span class="case-label">02　/　前端工程 · 3D 互动</span>
+            <h2 lang="en">RigStage</h2>
+            <small>v1.1.0 源代码</small>
+            <div class="archive-actions">
+              <a class="try" href="https://rigstage.k-y.cc/?lang=zh-Hans"
+                >交互演示 ↗</a
+              ><a
+                href="https://github.com/kyeunga25/project-showcase/tree/main/sites/rigstage"
+                >演示源码 ↗</a
+              >
+            </div>
+            <p>
+              一张电脑配件清单很难说明显卡为什么装不下。我想把规格、兼容性提示和机箱里的位置连在一起。
+            </p>
+            <ol>
+              <li>选择配件，对照机箱空间、供电及插槽限制。</li>
+              <li>旋转组装预览，从不同角度找出需要调整的位置。</li>
+              <li>原型另设资产流程，先检查 GLB 文件，再交由人工审核模型。</li>
+            </ol>
+          </div>
+          <div class="case-gallery">
+            <a href="assets/rig-builder.jpg"
+              ><img
+                alt="RigStage · 选择配件与规则提示"
+                src="assets/rig-builder.jpg"
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              /><span>选择配件与规则提示 ↗</span></a
+            ><a href="assets/rig-review.jpg"
+              ><img
+                alt="RigStage · 模型文件审核"
+                src="assets/rig-review.jpg"
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              /><span>模型文件审核 ↗</span></a
+            >
+          </div>
+          <div class="retrospect">
+            <div>
+              <h3>版本演进</h3>
+              <p>
+                2026 年 7 月由组装预览发展到 v1.0.1 发行版。8 月的 v1.1.0
+                源代码把多模型、取消任务与资产审核放进同一套流程。
+              </p>
+            </div>
+            <div>
+              <h3>设计取舍</h3>
+              <p>
+                配件兼容和模型可用是两个问题。规格可以即时计算，模型则要等任务完成并通过文件检查。分开两者，模型失败时仍能试配。
+              </p>
+            </div>
+            <div>
+              <h3>验证与限制</h3>
+              <p>
+                我用模拟任务测试失败重试和模型检查。画面能说明审核流程，无法证明外部生成的品质。展示版采用简化几何和示例规格。
+              </p>
+            </div>
+            <div>
+              <h3>重启时先验证</h3>
+              <p>
+                下次会先用一套实测过的机箱和配件校准比例，验证临界尺寸和错误提示。
+              </p>
+            </div>
+          </div>
+          <div class="case-end">
+            <a href="#main-content">↑ 返回索引</a
+            ><a href="archive-en.html#rigstage" lang="en">English</a
+            ><a href="archive.html#rigstage" lang="zh-Hant">繁中</a>
+          </div>
+        </article>
+        <article class="panel case" id="studymix">
+          <div class="case-copy">
+            <span class="case-label">03　/　音频体验 · 异步任务</span>
+            <h2 lang="en">StudyMix AI</h2>
+            <small>早期原型</small>
+            <div class="archive-actions">
+              <a class="try" href="https://studymix.k-y.cc/?lang=zh-Hans"
+                >交互演示 ↗</a
+              ><a
+                href="https://github.com/kyeunga25/project-showcase/tree/main/sites/studymix"
+                >演示源码 ↗</a
+              >
+            </div>
+            <p>
+              如果把主唱换成轻柔的乐器，还能一听就认出同一首歌吗？我想把熟悉的旋律改编成适合长时间聆听的纯音乐。
+            </p>
+            <ol>
+              <li>选定一段音乐，调整起点和终点，试听循环是否顺畅。</li>
+              <li>挑选编曲风格，追踪处理状态及试听记录。</li>
+              <li>把想保留的版本放进私人清单，比较不同编曲。</li>
+            </ol>
+          </div>
+          <div class="case-gallery">
+            <a href="assets/project-studymix.jpg"
+              ><img
+                alt="StudyMix AI · 初期选段和风格界面"
+                src="assets/project-studymix.jpg"
+                width="1000"
+                height="650"
+                loading="lazy"
+                decoding="async"
+              /><span>初期选段和风格界面 ↗</span></a
+            ><a href="assets/study-styles.png"
+              ><img
+                alt="StudyMix AI · 后期五款预设"
+                src="assets/study-styles.png"
+                width="1586"
+                height="992"
+                loading="lazy"
+                decoding="async"
+              /><span>后期五款预设 ↗</span></a
+            >
+          </div>
+          <div class="retrospect">
+            <div>
+              <h3>版本演进</h3>
+              <p>
+                2026 年 7 月先定义音频任务和服务接口，8
+                月加入试听历史与键盘控制。后期的选段及播放清单保留为本地原型。
+              </p>
+            </div>
+            <div>
+              <h3>设计取舍</h3>
+              <p>
+                我把工作流和音乐品质分开验证。合成音频可以重复测试等待、完成和试听，却不能回答模型有没有保留原曲。
+              </p>
+            </div>
+            <div>
+              <h3>验证与限制</h3>
+              <p>
+                展示版用同一份原创乐谱切换六种编曲。音符已预先写好，并未从上传的歌曲提取主旋律，也没有执行
+                AI 改编。
+              </p>
+            </div>
+            <div>
+              <h3>重启时先验证</h3>
+              <p>
+                若重启，先用有权使用、已有参考乐谱的短片段，逐句比对音高、节拍和停顿，再做盲听识别。
+              </p>
+            </div>
+          </div>
+          <div class="case-end">
+            <a href="#main-content">↑ 返回索引</a
+            ><a href="archive-en.html#studymix" lang="en">English</a
+            ><a href="archive.html#studymix" lang="zh-Hant">繁中</a>
+          </div>
+        </article>
+        <article class="panel case" id="personal-space">
+          <div class="case-copy">
+            <span class="case-label">04　/　全栈开发 · 内容权限</span>
+            <h2 lang="en">Personal Space</h2>
+            <small>v0.8.0 发行版</small>
+            <div class="archive-actions">
+              <a class="try" href="https://space.k-y.cc/?lang=zh-Hans"
+                >交互演示 ↗</a
+              ><a
+                href="https://github.com/kyeunga25/project-showcase/tree/main/sites/personal-space"
+                >演示源码 ↗</a
+              >
+            </div>
+            <p>
+              写作要能反复修改，读者只应看见已批准的版本。我想把双语文章、短笔记和外部来源选辑放在同一个阅读空间。
+            </p>
+            <ol>
+              <li>在 Studio 编写 Markdown，确认草稿、版本和保存状态。</li>
+              <li>组合选辑，发布前重新核对来源权利和署名。</li>
+              <li>图片跟随文章的公开状态，撤回权利后停用受影响的内容。</li>
+            </ol>
+            <p>
+              <a href="https://github.com/kyeunga25/personal-space"
+                >原项目 · GitHub ↗</a
+              >　<a
+                href="https://github.com/kyeunga25/personal-space/releases/tag/v0.8.0"
+                >v0.8.0 Release ↗</a
+              >
+            </p>
+          </div>
+          <div class="case-gallery">
+            <a href="assets/project-personal-space.webp"
+              ><img
+                alt="Personal Space · 公开阅读页"
+                src="assets/project-personal-space.webp"
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              /><span>公开阅读页 ↗</span></a
+            >
+          </div>
+          <div class="retrospect">
+            <div>
+              <h3>版本演进</h3>
+              <p>
+                2026 年 7 月的 v0.6.0 集成 RSS 和选辑审核。8 月的 v0.7
+                分开公开阅读与私人编辑，v0.8.0 加入 Markdown 编辑和发布前复核。
+              </p>
+            </div>
+            <div>
+              <h3>设计取舍</h3>
+              <p>
+                审核时有效的授权，发布时可能已经改变。我保留当次署名记录，并在发布前重新检查来源。无法确认权利就暂停显示。
+              </p>
+            </div>
+            <div>
+              <h3>验证与限制</h3>
+              <p>
+                验收时要同时看文章页、选辑和图片的直接链接。展示版可试写及复核同一份草稿，权限和媒体规则属于原系统。
+              </p>
+            </div>
+            <div>
+              <h3>重启时先验证</h3>
+              <p>
+                下一轮会把撤稿、撤权和缓存失效串成一组回归测试，从读者端重新核对。
+              </p>
+            </div>
+          </div>
+          <div class="case-end">
+            <a href="#main-content">↑ 返回索引</a
+            ><a href="archive-en.html#personal-space" lang="en">English</a
+            ><a href="archive.html#personal-space" lang="zh-Hant">繁中</a>
+          </div>
+        </article>
+        <section class="panel case-links" id="workflow">
+          <h2>如何与 AI Agent 协作</h2>
+          <p>
+            <a
+              href="https://github.com/kyeunga25/kyeunga25/blob/main/workflow/zh-Hans.md"
+              >完整 AI 工作流 ↗</a
+            >
+          </p>
+          <p>
+            我先把产品问题写成可以复现的例子。以 AisleStage
+            为例，批准后改价，原先的批准还能用吗？我会让一个 Agent
+            处理界面状态，另一个检查版本规则，用同一个场景进行集成测试。
+          </p>
+          <p>
+            最后由我检查合并后的差异、亲手重试失败路径，分开记录本地、CI
+            和生产环境的结果。试听能发声只证明播放正常，模型的音乐表现要另做听测。
+          </p>
+          <a
+            href="https://github.com/kyeunga25/kyeunga25/blob/main/codex/AGENTS.example.md"
+            >Codex 指南示例 ↗</a
+          >
+          <p>
+            中文输入法 · SSIME　<a
+              href="https://github.com/kyeunga25/SSIME_Android"
+              >Android</a
+            >
+            · <a href="https://github.com/kyeunga25/SSIME_ios">iOS</a>
+          </p>
+          <p>
+            衍生项目　<a href="https://github.com/kyeunga25/BT-App">BT-App</a>
+            ·
+            <a href="https://github.com/kyeunga25/CSCI3100-Project-SuperMall"
+              >SuperMall</a
+            >
+          </p>
+          <a href="zh-hans.html#projects">← 返回精选作品</a>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <span class="footer-spark" aria-hidden="true">✧</span>
+        <span>k-y.cc</span>
+        <span class="julia-card-guitar" aria-hidden="true">
+          <svg viewBox="0 0 96 36">
+            <path class="les-paul-head" d="M2 11l11 2v7L2 22l3-6Z" />
+            <path class="les-paul-neck" d="m12 14 51 1v6l-51-2Z" />
+            <path
+              class="les-paul-body"
+              d="M60 13c4-1 6-3 7-6 1-3 4-4 7-3l-1 7c9-1 17 3 19 10 2 8-5 14-15 14s-18-4-19-11c-1-4 1-8 5-10Z"
+            />
+            <path class="les-paul-pickguard" d="m64 16 10-2 5 15-12-2Z" />
+            <rect
+              class="les-paul-pickup"
+              x="68"
+              y="14"
+              width="4.5"
+              height="12"
+              rx="1"
+            />
+            <rect
+              class="les-paul-pickup"
+              x="76"
+              y="15"
+              width="4.5"
+              height="12"
+              rx="1"
+            />
+            <path class="les-paul-strings" d="M5 15.5 84 19M5 17.5 84 21" />
+            <path class="les-paul-bridge" d="m83 16-1 13" />
+            <circle class="les-paul-knob" cx="84" cy="24" r="1.2" />
+            <circle class="les-paul-knob" cx="88" cy="23" r="1.2" />
+            <circle class="les-paul-knob" cx="84" cy="28" r="1.2" />
+            <circle class="les-paul-knob" cx="88" cy="27" r="1.2" />
+          </svg>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>

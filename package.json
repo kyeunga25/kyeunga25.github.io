@@ -7,12 +7,12 @@
   "scripts": {
     "test": "node --test scripts/*.test.mjs",
     "check": "npm test && npm run check:html && npm run check:format && npm run check:site && npm run check:public",
-    "check:html": "html-validate index.html archive.html 404.html",
-    "check:format": "prettier --check index.html archive.html 404.html styles.css README.md docs scripts .github package.json .htmlvalidate.json",
+    "check:html": "html-validate index.html zh-hans.html en.html archive.html archive-zh-hans.html archive-en.html 404.html",
+    "check:format": "prettier --check index.html zh-hans.html en.html archive.html archive-zh-hans.html archive-en.html 404.html styles.css README.md docs scripts .github package.json .htmlvalidate.json",
     "check:public": "node scripts/check-public-safety.mjs",
     "check:site": "node scripts/check-site.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "format": "prettier --write index.html archive.html 404.html styles.css README.md docs scripts .github package.json .htmlvalidate.json",
+    "format": "prettier --write index.html zh-hans.html en.html archive.html archive-zh-hans.html archive-en.html 404.html styles.css README.md docs scripts .github package.json .htmlvalidate.json",
     "preview": "python3 -m http.server 4173"
   },
   "engines": {

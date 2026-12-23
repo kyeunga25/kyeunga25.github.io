@@ -54,3 +54,12 @@ Anisonary and Wallpect both link to their live sites and public repositories. �
 [過往實作](../archive.html) 保留 AisleStage、RigStage、StudyMix AI 的畫面及 Personal Space 的發行紀錄。這些項目已暫停或結束，僅供回顧。模擬測試未驗證真實模型輸出。SSIME 提供兩個流動平台的程式碼，BT-App 和 SuperMall 為 Fork。
 
 Earlier projects are documented through screenshots, source or releases. Archive is a portfolio label, independent of GitHub repository settings.
+
+| 項目           | 互動展示                                        | 展示原始碼                                                                             |
+| -------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------- |
+| AisleStage     | [Demo](https://aislestage.k-y.cc/?lang=zh-Hant) | [GitHub](https://github.com/kyeunga25/project-showcase/tree/main/sites/aislestage)     |
+| RigStage       | [Demo](https://rigstage.k-y.cc/?lang=zh-Hant)   | [GitHub](https://github.com/kyeunga25/project-showcase/tree/main/sites/rigstage)       |
+| StudyMix AI    | [Demo](https://studymix.k-y.cc/?lang=zh-Hant)   | [GitHub](https://github.com/kyeunga25/project-showcase/tree/main/sites/studymix)       |
+| Personal Space | [Demo](https://space.k-y.cc/?lang=zh-Hant)      | [GitHub](https://github.com/kyeunga25/project-showcase/tree/main/sites/personal-space) |
+
+[Personal Space 原項目](https://github.com/kyeunga25/personal-space) · [v0.8.0](https://github.com/kyeunga25/personal-space/releases/tag/v0.8.0)

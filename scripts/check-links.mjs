@@ -8,6 +8,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceFiles = [
   "index.html",
   "archive.html",
+  "zh-hans.html",
+  "en.html",
+  "archive-zh-hans.html",
+  "archive-en.html",
   "README.md",
   "docs/DEPLOYMENT.md",
   "docs/PROJECT_STATUS.md",
