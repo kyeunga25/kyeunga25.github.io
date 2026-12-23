@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Project archive — Ken Yeung</title>
+    <meta
+      name="description"
+      content="Goals, versions, design decisions and tests across four past projects."
+    />
+    <link rel="canonical" href="https://k-y.cc/archive-en.html" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=20261223-04" />
+    <link
+      rel="alternate"
+      hreflang="zh-Hant"
+      href="https://k-y.cc/archive.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://k-y.cc/archive-zh-hans.html"
+    />
+    <link rel="alternate" hreflang="en" href="https://k-y.cc/archive-en.html" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="page-shell">
+      <span class="site-music-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 28">
+          <path class="site-music-beam" d="M14 7v14M14 9l16-4v13" />
+          <ellipse class="site-music-head" cx="10.5" cy="22" rx="4" ry="3" />
+          <ellipse class="site-music-head" cx="26.5" cy="19" rx="4" ry="3" />
+        </svg>
+      </span>
+
+      <header class="site-header">
+        <a class="brand" href="en.html" aria-label="Ken Yeung home">
+          <svg class="brand-butterfly" viewBox="0 0 34 24" aria-hidden="true">
+            <path
+              d="M16.8 11.8C13.4 3.8 6.5 1.6 3.2 4.2c-3.4 2.7.7 7.5 11.2 9.2-5.7 1.4-7.4 5.1-5 7.1 2.1 1.8 6.6-.7 7.8-6.4"
+            />
+            <path
+              d="M17.2 11.8c3.4-8 10.3-10.2 13.6-7.6 3.4 2.7-.7 7.5-11.2 9.2 5.7 1.4 7.4 5.1 5 7.1-2.1 1.8-6.6-.7-7.8-6.4"
+            />
+            <path d="M17 10.5v5.8M14.9 8.2 17 10.5l2.1-2.3" />
+          </svg>
+          <span>Ken Yeung</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="en.html#projects">Projects</a>
+          <a href="en.html#archive">Archive</a>
+          <a
+            href="https://github.com/kyeunga25"
+            target="_blank"
+            rel="me noopener noreferrer"
+            >GitHub</a
+          >
+        </nav>
+        <nav class="locales" aria-label="Language">
+          <a lang="zh-Hant" hreflang="zh-Hant" href="archive.html">繁中</a
+          ><a lang="zh-Hans" hreflang="zh-Hans" href="archive-zh-hans.html"
+            >简中</a
+          ><a lang="en" hreflang="en" href="archive-en.html" aria-current="page"
+            >EN</a
+          >
+        </nav>
+      </header>
+
+      <main id="main-content" class="casebook">
+        <div class="panel case-intro">
+          <span class="case-label">2026　/　Project archive</span>
+          <h1>Project retrospectives</h1>
+          <p>
+            The original projects are on hold or retired. Screenshots show
+            earlier versions. Try each demo with sample data and reload to
+            reset.
+          </p>
+          <nav aria-label="Browse by discipline">
+            <a href="#aislestage"
+              >01　AisleStage<small>AI product · Human review</small></a
+            ><a href="#rigstage"
+              >02　RigStage<small>Frontend · Interactive 3D</small></a
+            ><a href="#studymix"
+              >03　StudyMix AI<small>Audio UX · Async jobs</small></a
+            ><a href="#personal-space"
+              >04　Personal Space<small
+                >Full stack · Content permissions</small
+              ></a
+            >
+          </nav>
+        </div>
+        <article class="panel case" id="aislestage">
+          <div class="case-copy">
+            <span class="case-label">01　/　AI product · Human review</span>
+            <h2 lang="en">AisleStage</h2>
+            <small>v0.6.0 source</small>
+            <div class="archive-actions">
+              <a class="try" href="https://aislestage.k-y.cc/?lang=en"
+                >Try demo ↗</a
+              ><a
+                href="https://github.com/kyeunga25/project-showcase/tree/main/sites/aislestage"
+                >Demo source ↗</a
+              >
+            </div>
+            <p>
+              One product needed three campaign images. Every price change meant
+              three checks. I wanted an editor to approve one brief and still
+              inspect each finished layout.
+            </p>
+            <ol>
+              <li>
+                Start with the product photo, bilingual names, price and offer.
+              </li>
+              <li>
+                The Campaign Agent flags missing inputs and proposes 1:1, 4:5
+                and 9:16 layouts.
+              </li>
+              <li>
+                After approval, the renderer composes each layout for inspection
+                before export.
+              </li>
+            </ol>
+          </div>
+          <div class="case-gallery">
+            <a href="assets/project-aislestage.jpg"
+              ><img
+                alt="AisleStage · Product brief"
+                src="assets/project-aislestage.jpg"
+                width="1536"
+                height="720"
+                loading="eager"
+                decoding="async"
+              /><span>Product brief ↗</span></a
+            ><a href="assets/campaign-review.png"
+              ><img
+                alt="AisleStage · Review and approval"
+                src="assets/campaign-review.png"
+                width="410"
+                height="520"
+                loading="eager"
+                decoding="async"
+              /><span>Review and approval ↗</span></a
+            ><a href="assets/campaign-formats.png"
+              ><img
+                alt="AisleStage · Three output formats"
+                src="assets/campaign-formats.png"
+                width="1290"
+                height="530"
+                loading="eager"
+                decoding="async"
+              /><span>Three output formats ↗</span></a
+            >
+          </div>
+          <div class="retrospect">
+            <div>
+              <h3>Milestones</h3>
+              <p>
+                I started with one product image in June 2026 and released
+                v0.5.1 in July. The August v0.6.0 source grouped the three
+                formats into a Campaign Pack.
+              </p>
+            </div>
+            <div>
+              <h3>Design decision</h3>
+              <p>
+                I kept the image and copy separate. The agent plans the pack.
+                SVG templates place verified prices and copy, so an editor can
+                trace each claim back to the brief.
+              </p>
+            </div>
+            <div>
+              <h3>Tests and limits</h3>
+              <p>
+                The key test is a price change after approval. It must
+                invalidate the old plan. The original system also checked the
+                server revision before queuing work. The demo models this in the
+                tab.
+              </p>
+            </div>
+            <div>
+              <h3>Next experiment</h3>
+              <p>
+                I would test long names, missing photos and multiline bilingual
+                copy for clipping before adding more layouts.
+              </p>
+            </div>
+          </div>
+          <div class="case-end">
+            <a href="#main-content">↑ Back to index</a
+            ><a href="archive.html#aislestage" lang="zh-Hant">繁中</a
+            ><a href="archive-zh-hans.html#aislestage" lang="zh-Hans">简中</a>
+          </div>
+        </article>
+        <article class="panel case" id="rigstage">
+          <div class="case-copy">
+            <span class="case-label">02　/　Frontend · Interactive 3D</span>
+            <h2 lang="en">RigStage</h2>
+            <small>v1.1.0 source</small>
+            <div class="archive-actions">
+              <a class="try" href="https://rigstage.k-y.cc/?lang=en"
+                >Try demo ↗</a
+              ><a
+                href="https://github.com/kyeunga25/project-showcase/tree/main/sites/rigstage"
+                >Demo source ↗</a
+              >
+            </div>
+            <p>
+              A parts list rarely shows why a graphics card will not fit. I
+              wanted people to see the relevant specification, the clearance
+              warning and the part in the case together.
+            </p>
+            <ol>
+              <li>
+                Select parts and check clearance, power and socket constraints.
+              </li>
+              <li>Rotate the build to inspect where a change is needed.</li>
+              <li>
+                A separate asset workflow checked GLB files before a reviewer
+                accepted a model.
+              </li>
+            </ol>
+          </div>
+          <div class="case-gallery">
+            <a href="assets/rig-builder.jpg"
+              ><img
+                alt="RigStage · Parts and fit checks"
+                src="assets/rig-builder.jpg"
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              /><span>Parts and fit checks ↗</span></a
+            ><a href="assets/rig-review.jpg"
+              ><img
+                alt="RigStage · Model file review"
+                src="assets/rig-review.jpg"
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              /><span>Model file review ↗</span></a
+            >
+          </div>
+          <div class="retrospect">
+            <div>
+              <h3>Milestones</h3>
+              <p>
+                The July 2026 build preview reached release v1.0.1. In August
+                the v1.1.0 source brought multiple models, job cancellation and
+                asset review together.
+              </p>
+            </div>
+            <div>
+              <h3>Design decision</h3>
+              <p>
+                Part fit and model readiness are separate questions. Rules run
+                immediately. Assets arrive asynchronously and need validation. A
+                failed model job should leave the configurator usable.
+              </p>
+            </div>
+            <div>
+              <h3>Tests and limits</h3>
+              <p>
+                I exercised retries and file checks with simulated jobs. The
+                review screens document that flow. External model quality
+                remains unverified. The demo uses simplified geometry and sample
+                specifications.
+              </p>
+            </div>
+            <div>
+              <h3>Next experiment</h3>
+              <p>
+                I would calibrate one set of measured parts against a real case
+                and test the exact clearance thresholds and warnings.
+              </p>
+            </div>
+          </div>
+          <div class="case-end">
+            <a href="#main-content">↑ Back to index</a
+            ><a href="archive.html#rigstage" lang="zh-Hant">繁中</a
+            ><a href="archive-zh-hans.html#rigstage" lang="zh-Hans">简中</a>
+          </div>
+        </article>
+        <article class="panel case" id="studymix">
+          <div class="case-copy">
+            <span class="case-label">03　/　Audio UX · Async jobs</span>
+            <h2 lang="en">StudyMix AI</h2>
+            <small>Early MVP</small>
+            <div class="archive-actions">
+              <a class="try" href="https://studymix.k-y.cc/?lang=en"
+                >Try demo ↗</a
+              ><a
+                href="https://github.com/kyeunga25/project-showcase/tree/main/sites/studymix"
+                >Demo source ↗</a
+              >
+            </div>
+            <p>
+              If a soft instrument replaced the lead voice, would the song still
+              be recognisable? I wanted to turn a familiar melody into an
+              instrumental arrangement for longer listening.
+            </p>
+            <ol>
+              <li>
+                Choose a passage, trim its start and end and listen for a clean
+                loop.
+              </li>
+              <li>
+                Choose a style and follow processing status and playback
+                history.
+              </li>
+              <li>
+                Keep versions in a private playlist to compare arrangements.
+              </li>
+            </ol>
+          </div>
+          <div class="case-gallery">
+            <a href="assets/project-studymix.jpg"
+              ><img
+                alt="StudyMix AI · Early selection and style controls"
+                src="assets/project-studymix.jpg"
+                width="1000"
+                height="650"
+                loading="lazy"
+                decoding="async"
+              /><span>Early selection and style controls ↗</span></a
+            ><a href="assets/study-styles.png"
+              ><img
+                alt="StudyMix AI · Five later presets"
+                src="assets/study-styles.png"
+                width="1586"
+                height="992"
+                loading="lazy"
+                decoding="async"
+              /><span>Five later presets ↗</span></a
+            >
+          </div>
+          <div class="retrospect">
+            <div>
+              <h3>Milestones</h3>
+              <p>
+                I defined audio jobs and provider interfaces in July 2026.
+                August added listening history and keyboard controls. Later
+                selection and playlist work stayed in a local prototype.
+              </p>
+            </div>
+            <div>
+              <h3>Design decision</h3>
+              <p>
+                I tested the job flow separately from musical quality. Synthetic
+                audio made waiting, completion and playback repeatable. It could
+                not tell me whether a model preserved a song.
+              </p>
+            </div>
+            <div>
+              <h3>Tests and limits</h3>
+              <p>
+                The demo plays six arrangements of one original score. The notes
+                are written in advance. Melody extraction from a recording and
+                AI rearrangement remain unverified.
+              </p>
+            </div>
+            <div>
+              <h3>Next experiment</h3>
+              <p>
+                I would start with cleared excerpts and reference scores.
+                Compare pitches, timing and rests phrase by phrase, then ask
+                listeners to identify the song in a blind test.
+              </p>
+            </div>
+          </div>
+          <div class="case-end">
+            <a href="#main-content">↑ Back to index</a
+            ><a href="archive.html#studymix" lang="zh-Hant">繁中</a
+            ><a href="archive-zh-hans.html#studymix" lang="zh-Hans">简中</a>
+          </div>
+        </article>
+        <article class="panel case" id="personal-space">
+          <div class="case-copy">
+            <span class="case-label"
+              >04　/　Full stack · Content permissions</span
+            >
+            <h2 lang="en">Personal Space</h2>
+            <small>v0.8.0 release</small>
+            <div class="archive-actions">
+              <a class="try" href="https://space.k-y.cc/?lang=en">Try demo ↗</a
+              ><a
+                href="https://github.com/kyeunga25/project-showcase/tree/main/sites/personal-space"
+                >Demo source ↗</a
+              >
+            </div>
+            <p>
+              Writing takes multiple revisions. Readers should only see approved
+              work. I wanted one reading space for bilingual articles, short
+              notes and curated sources.
+            </p>
+            <ol>
+              <li>
+                Draft Markdown in Studio and check revision and save state.
+              </li>
+              <li>
+                Compile an edition and recheck permissions and attribution
+                before publication.
+              </li>
+              <li>
+                Media follows publication state. Withdrawing permission
+                suppresses affected material.
+              </li>
+            </ol>
+            <p>
+              <a href="https://github.com/kyeunga25/personal-space"
+                >Original · GitHub ↗</a
+              >　<a
+                href="https://github.com/kyeunga25/personal-space/releases/tag/v0.8.0"
+                >v0.8.0 Release ↗</a
+              >
+            </p>
+          </div>
+          <div class="case-gallery">
+            <a href="assets/project-personal-space.webp"
+              ><img
+                alt="Personal Space · Public reading view"
+                src="assets/project-personal-space.webp"
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              /><span>Public reading view ↗</span></a
+            >
+          </div>
+          <div class="retrospect">
+            <div>
+              <h3>Milestones</h3>
+              <p>
+                In July 2026 v0.6.0 paired RSS with edition review. In August
+                v0.7 separated public reading from private editing. v0.8.0 added
+                Markdown editing and pre-publication checks.
+              </p>
+            </div>
+            <div>
+              <h3>Design decision</h3>
+              <p>
+                Permissions can change between review and publication. I kept
+                the attribution snapshot and checked the source again at
+                publication. Uncertain rights block display.
+              </p>
+            </div>
+            <div>
+              <h3>Tests and limits</h3>
+              <p>
+                The checks cover article pages, editions and direct image links.
+                The demo lets visitors draft and review a revision. Permission
+                and media checks belonged to the original service.
+              </p>
+            </div>
+            <div>
+              <h3>Next experiment</h3>
+              <p>
+                I would combine unpublishing, rights withdrawal and cache expiry
+                in one regression test and repeat it from a reader’s
+                perspective.
+              </p>
+            </div>
+          </div>
+          <div class="case-end">
+            <a href="#main-content">↑ Back to index</a
+            ><a href="archive.html#personal-space" lang="zh-Hant">繁中</a
+            ><a href="archive-zh-hans.html#personal-space" lang="zh-Hans"
+              >简中</a
+            >
+          </div>
+        </article>
+        <section class="panel case-links" id="workflow">
+          <h2>Working with AI agents</h2>
+          <p>
+            <a
+              href="https://github.com/kyeunga25/kyeunga25/blob/main/workflow/en.md"
+              >Full AI workflow ↗</a
+            >
+          </p>
+          <p>
+            I start with a reproducible question. In AisleStage, should approval
+            survive a price change? I can assign interface state and revision
+            checks to separate agents, then test both against the same scenario.
+          </p>
+          <p>
+            I review the combined diff, replay failures and record local, CI and
+            production results separately. Working playback only proves that
+            audio plays. Musical quality requires a listening test.
+          </p>
+          <a
+            href="https://github.com/kyeunga25/kyeunga25/blob/main/codex/AGENTS.example.md"
+            >Example Codex instructions ↗</a
+          >
+          <p>
+            Chinese input methods · SSIME　<a
+              href="https://github.com/kyeunga25/SSIME_Android"
+              >Android</a
+            >
+            · <a href="https://github.com/kyeunga25/SSIME_ios">iOS</a>
+          </p>
+          <p>
+            Forks　<a href="https://github.com/kyeunga25/BT-App">BT-App</a>
+            ·
+            <a href="https://github.com/kyeunga25/CSCI3100-Project-SuperMall"
+              >SuperMall</a
+            >
+          </p>
+          <a href="en.html#projects">← Selected projects</a>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <span class="footer-spark" aria-hidden="true">✧</span>
+        <span>k-y.cc</span>
+        <span class="julia-card-guitar" aria-hidden="true">
+          <svg viewBox="0 0 96 36">
+            <path class="les-paul-head" d="M2 11l11 2v7L2 22l3-6Z" />
+            <path class="les-paul-neck" d="m12 14 51 1v6l-51-2Z" />
+            <path
+              class="les-paul-body"
+              d="M60 13c4-1 6-3 7-6 1-3 4-4 7-3l-1 7c9-1 17 3 19 10 2 8-5 14-15 14s-18-4-19-11c-1-4 1-8 5-10Z"
+            />
+            <path class="les-paul-pickguard" d="m64 16 10-2 5 15-12-2Z" />
+            <rect
+              class="les-paul-pickup"
+              x="68"
+              y="14"
+              width="4.5"
+              height="12"
+              rx="1"
+            />
+            <rect
+              class="les-paul-pickup"
+              x="76"
+              y="15"
+              width="4.5"
+              height="12"
+              rx="1"
+            />
+            <path class="les-paul-strings" d="M5 15.5 84 19M5 17.5 84 21" />
+            <path class="les-paul-bridge" d="m83 16-1 13" />
+            <circle class="les-paul-knob" cx="84" cy="24" r="1.2" />
+            <circle class="les-paul-knob" cx="88" cy="23" r="1.2" />
+            <circle class="les-paul-knob" cx="84" cy="28" r="1.2" />
+            <circle class="les-paul-knob" cx="88" cy="27" r="1.2" />
+          </svg>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>

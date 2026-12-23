@@ -69,7 +69,7 @@ test("reports persistent resets and does not retry certificate errors", async ()
   });
 });
 
-test("archive is separate from live work and retired hosts stay unlinked", async () => {
+test("archive links only to demos and keeps active products separate", async () => {
   const [html, status] = await Promise.all(
     ["index.html", "docs/PROJECT_STATUS.md"].map((path) =>
       readFile(new URL("../" + path, import.meta.url), "utf8"),
@@ -77,7 +77,7 @@ test("archive is separate from live work and retired hosts stay unlinked", async
   );
   assert.doesNotMatch(
     html + status,
-    /https?:\/\/(?:space|aislestage|rigstage|studymix|daas)\.k-y\.cc/i,
+    /https?:\/\/(?:daas\.k-y\.cc|(?:space|aislestage|rigstage|studymix)\.k-y\.cc(?!\/\?lang=zh-Hant[")]))/i,
   );
   const archive = html.slice(
     html.indexOf('id="archive"'),
@@ -113,14 +113,18 @@ test("case studies have local screenshots, distinct anchors and public reference
   assert.ok(map.includes("<loc>https://k-y.cc/archive.html</loc>"));
   assert.doesNotMatch(
     archive,
-    /https?:\/\/(?:space|aislestage|rigstage|studymix)\.k-y\.cc/i,
+    /https?:\/\/(?:space|aislestage|rigstage|studymix)\.k-y\.cc(?!\/\?lang=zh-Hant")/i,
   );
   for (const slug of ["aislestage", "rigstage", "studymix", "personal-space"]) {
     assert.ok(home.includes(`href="archive.html#${slug}"`));
     assert.equal(archive.split(`id="${slug}"`).length, 2);
     const section = archive.split(`id="${slug}"`)[1].split("</article>")[0];
     assert.match(section, /<img\s[^>]*src="assets\//);
-    assert.ok(section.includes('<p lang="en">'));
+    assert.ok(section.includes('class="retrospect"'));
+    for (const locale of ["en", "zh-hans"])
+      assert.ok(
+        section.includes('href="archive-' + locale + ".html#" + slug + '"'),
+      );
   }
   assert.ok(
     archive.includes('href="https://github.com/kyeunga25/personal-space"'),

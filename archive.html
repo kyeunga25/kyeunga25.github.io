@@ -4,14 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>過往實作 · Project archive — Ken Yeung</title>
-    <meta
-      name="description"
-      content="AisleStage、RigStage、StudyMix AI 和 Personal Space 的工作流程、版本、示範畫面和測試範圍。"
-    />
+    <title>過往實作 — Ken Yeung</title>
+    <meta name="description" content="四個項目的工作流程、版本及測試範圍。" />
     <link rel="canonical" href="https://k-y.cc/archive.html" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20261223-02" />
+    <link rel="stylesheet" href="styles.css?v=20261223-04" />
+    <link
+      rel="alternate"
+      hreflang="zh-Hant"
+      href="https://k-y.cc/archive.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://k-y.cc/archive-zh-hans.html"
+    />
+    <link rel="alternate" hreflang="en" href="https://k-y.cc/archive-en.html" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到內容</a>
@@ -26,7 +34,7 @@
       </span>
 
       <header class="site-header">
-        <a class="brand" href="/" aria-label="Ken Yeung home">
+        <a class="brand" href="/" aria-label="Ken Yeung 首頁">
           <svg class="brand-butterfly" viewBox="0 0 34 24" aria-hidden="true">
             <path
               d="M16.8 11.8C13.4 3.8 6.5 1.6 3.2 4.2c-3.4 2.7.7 7.5 11.2 9.2-5.7 1.4-7.4 5.1-5 7.1 2.1 1.8 6.6-.7 7.8-6.4"
@@ -39,9 +47,9 @@
           <span>Ken Yeung</span>
         </a>
 
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="/#projects">Projects</a>
-          <a href="/#archive">Archive</a>
+        <nav class="site-nav" aria-label="主導覽">
+          <a href="/#projects">作品</a>
+          <a href="/#archive">復盤</a>
           <a
             href="https://github.com/kyeunga25"
             target="_blank"
@@ -49,62 +57,70 @@
             >GitHub</a
           >
         </nav>
+        <nav class="locales" aria-label="語言">
+          <a
+            lang="zh-Hant"
+            hreflang="zh-Hant"
+            href="archive.html"
+            aria-current="page"
+            >繁中</a
+          ><a lang="zh-Hans" hreflang="zh-Hans" href="archive-zh-hans.html"
+            >简中</a
+          ><a lang="en" hreflang="en" href="archive-en.html">EN</a>
+        </nav>
       </header>
 
       <main id="main-content" class="casebook">
         <div class="panel case-intro">
-          <span class="case-label" lang="en">Project archive</span>
+          <span class="case-label">2026　/　Project archive</span>
           <h1>過往實作</h1>
           <p>
-            從商品素材到音訊改編，四個已暫停或結束的項目。點選圖片可查看原圖。
+            原項目已暫停或結束。截圖保留當時的版本，互動展示使用範例資料，重新整理即可重設。
           </p>
-          <p lang="en">
-            Four past projects, with workflow notes and original screens. Select
-            an image for a closer look.
-          </p>
-          <nav aria-label="項目索引">
-            <a href="#aislestage">01　AisleStage</a
-            ><a href="#rigstage">02　RigStage</a
-            ><a href="#studymix">03　StudyMix AI</a
-            ><a href="#personal-space">04　Personal Space</a>
+          <nav aria-label="按工作方向閱讀">
+            <a href="#aislestage"
+              >01　AisleStage<small>AI 產品 · 人工審批</small></a
+            ><a href="#rigstage"
+              >02　RigStage<small>前端工程 · 3D 互動</small></a
+            ><a href="#studymix"
+              >03　StudyMix AI<small>音訊體驗 · 非同步任務</small></a
+            ><a href="#personal-space"
+              >04　Personal Space<small>全端開發 · 內容權限</small></a
+            >
           </nav>
         </div>
         <article class="panel case" id="aislestage">
           <div class="case-copy">
-            <span class="case-label">01　/　商品素材製作</span>
+            <span class="case-label">01　/　AI 產品 · 人工審批</span>
             <h2 lang="en">AisleStage</h2>
-            <small>v0.6.0 · 原始碼 / Source</small>
+            <small>v0.6.0 原始碼</small>
+            <div class="archive-actions">
+              <a class="try" href="https://aislestage.k-y.cc/?lang=zh-Hant"
+                >互動展示 ↗</a
+              ><a
+                href="https://github.com/kyeunga25/project-showcase/tree/main/sites/aislestage"
+                >展示原碼 ↗</a
+              >
+            </div>
             <p>
-              同一張商品相片，要輸出正方形、直向和限時動態三個版本。最重要的是每個版本都使用已核實的價格和文案。
+              一件商品要做三款宣傳圖，改一次價就要檢查三次。我想讓營運人員只需核對一份資料，仍然可以逐張檢查成品。
             </p>
             <ol>
-              <li>在工作台放入商品相片，填寫中英文名稱、售價和推廣文字。</li>
-              <li>
-                Campaign Agent 檢查必填資料和圖片，列出 1:1、4:5、9:16
-                三個版面，等待使用者批准。
-              </li>
-              <li>
-                以固定版面合成圖片，逐張預覽後匯出。代理不會自行添加宣傳說法或刊登廣告。
-              </li>
+              <li>在工作台放入商品相片、中英文名稱、售價和推廣文字。</li>
+              <li>Campaign Agent 檢查缺項，列出 1:1、4:5、9:16 的版面計劃。</li>
+              <li>人手批准後按固定版面合成，逐張預覽，再決定是否匯出。</li>
             </ol>
-            <p lang="en">
-              The Campaign Agent checks the brief and proposes three layouts. A
-              person approves the plan before the renderer places the product
-              photo and verified copy. Publishing stays manual.
-            </p>
           </div>
           <div class="case-gallery">
             <a href="assets/project-aislestage.jpg"
               ><img
-                alt="AisleStage · 輸入商品資料"
+                alt="AisleStage · 填寫商品資料"
                 src="assets/project-aislestage.jpg"
                 width="1536"
                 height="720"
                 loading="eager"
                 decoding="async"
-              /><span
-                >輸入商品資料 · <span lang="en">Campaign brief</span> ↗</span
-              ></a
+              /><span>填寫商品資料 ↗</span></a
             ><a href="assets/campaign-review.png"
               ><img
                 alt="AisleStage · 檢查及批准"
@@ -113,7 +129,7 @@
                 height="520"
                 loading="eager"
                 decoding="async"
-              /><span>檢查及批准 · <span lang="en">Approval</span> ↗</span></a
+              /><span>檢查及批准 ↗</span></a
             ><a href="assets/campaign-formats.png"
               ><img
                 alt="AisleStage · 三種輸出比例"
@@ -122,138 +138,220 @@
                 height="530"
                 loading="eager"
                 decoding="async"
-              /><span
-                >三種輸出比例 · <span lang="en">Three formats</span> ↗</span
-              ></a
+              /><span>三種輸出比例 ↗</span></a
             >
+          </div>
+          <div class="retrospect">
+            <div>
+              <h3>版本演進</h3>
+              <p>
+                2026 年 6 月先做單張商品圖，7 月發佈 v0.5.1。8 月的 v0.6.0
+                原始碼把三款比例組合成 Campaign Pack。
+              </p>
+            </div>
+            <div>
+              <h3>設計取捨</h3>
+              <p>
+                把圖和文字分開處理。Agent 負責整理計劃，SVG
+                版面負責放入核實過的價格和文字，讓人可以追查每一句文案的來源。
+              </p>
+            </div>
+            <div>
+              <h3>驗證與限制</h3>
+              <p>
+                測試時我在批准後改價，舊版本必須失效。原系統在排程前還會核對伺服器上的版本。展示版只在分頁內模擬這一步。
+              </p>
+            </div>
+            <div>
+              <h3>重啟時先驗證</h3>
+              <p>
+                重做時會先用長商品名、缺圖和多行中英文字測試裁切，再考慮增加版面。
+              </p>
+            </div>
+          </div>
+          <div class="case-end">
+            <a href="#main-content">↑ 返回索引</a
+            ><a href="archive-zh-hans.html#aislestage" lang="zh-Hans">简中</a
+            ><a href="archive-en.html#aislestage" lang="en">English</a>
           </div>
         </article>
         <article class="panel case" id="rigstage">
           <div class="case-copy">
-            <span class="case-label">02　/　電腦配置與 3D 預覽</span>
+            <span class="case-label">02　/　前端工程 · 3D 互動</span>
             <h2 lang="en">RigStage</h2>
-            <small>v1.1.0 · 原始碼 / Source</small>
+            <small>v1.1.0 原始碼</small>
+            <div class="archive-actions">
+              <a class="try" href="https://rigstage.k-y.cc/?lang=zh-Hant"
+                >互動展示 ↗</a
+              ><a
+                href="https://github.com/kyeunga25/project-showcase/tree/main/sites/rigstage"
+                >展示原碼 ↗</a
+              >
+            </div>
             <p>
-              裝機時，畫面看似放得下的零件也可能互不相容。我把規格檢查與模型預覽分開，讓使用者知道每個判斷的依據。
+              一張電腦零件清單很難說明顯示卡為甚麼裝不下。我想把規格、相容性提示和機箱裏的位置連在一起。
             </p>
             <ol>
-              <li>從產品目錄挑選零件，加入可儲存的裝機清單。</li>
-              <li>
-                按規格檢查相容性，查看衝突原因，再換件比較。只有通過審核的模型才用於預覽。
-              </li>
-              <li>
-                以模擬任務測試重試、GLB
-                檔案檢查和人工審核。畫面使用示範資料，未驗證真實 AI 生成。
-              </li>
+              <li>選擇零件，對照機箱空間、供電及插槽限制。</li>
+              <li>旋轉組裝預覽，從不同角度找出需要調整的位置。</li>
+              <li>原型另設資產流程，先檢查 GLB 檔案，再交由人手審核模型。</li>
             </ol>
-            <p lang="en">
-              The builder explains compatibility using component specifications.
-              Reviewed 3D models illustrate the build. Simulated jobs tested
-              retries, GLB validation and human approval.
-            </p>
           </div>
           <div class="case-gallery">
             <a href="assets/rig-builder.jpg"
               ><img
-                alt="RigStage · 試配零件及查看規則"
+                alt="RigStage · 試配零件與規則提示"
                 src="assets/rig-builder.jpg"
                 width="1440"
                 height="900"
                 loading="lazy"
                 decoding="async"
-              /><span
-                >試配零件及查看規則 · <span lang="en">Builder</span> ↗</span
-              ></a
+              /><span>試配零件與規則提示 ↗</span></a
             ><a href="assets/rig-review.jpg"
               ><img
-                alt="RigStage · 審核模型檔案"
+                alt="RigStage · 模型檔案審核"
                 src="assets/rig-review.jpg"
                 width="1440"
                 height="900"
                 loading="lazy"
                 decoding="async"
-              /><span
-                >審核模型檔案 · <span lang="en">Asset review</span> ↗</span
-              ></a
+              /><span>模型檔案審核 ↗</span></a
             >
+          </div>
+          <div class="retrospect">
+            <div>
+              <h3>版本演進</h3>
+              <p>
+                2026 年 7 月由組裝預覽發展到 v1.0.1 發行版。8 月的 v1.1.0
+                原始碼把多模型、取消任務與資產審核放進同一套流程。
+              </p>
+            </div>
+            <div>
+              <h3>設計取捨</h3>
+              <p>
+                零件相容和模型可用是兩個問題。規格可以即時計算，模型則要等任務完成並通過檔案檢查。分開兩者，模型失敗時仍能試配。
+              </p>
+            </div>
+            <div>
+              <h3>驗證與限制</h3>
+              <p>
+                我用模擬任務測試失敗重試和模型檢查。畫面能說明審核流程，無法證明外部生成的品質。展示版採用簡化幾何和示例規格。
+              </p>
+            </div>
+            <div>
+              <h3>重啟時先驗證</h3>
+              <p>
+                下次會先用一套已量度的機箱和零件校準比例，驗證臨界尺寸和錯誤提示。
+              </p>
+            </div>
+          </div>
+          <div class="case-end">
+            <a href="#main-content">↑ 返回索引</a
+            ><a href="archive-zh-hans.html#rigstage" lang="zh-Hans">简中</a
+            ><a href="archive-en.html#rigstage" lang="en">English</a>
           </div>
         </article>
         <article class="panel case" id="studymix">
           <div class="case-copy">
-            <span class="case-label">03　/　私人音訊工作區</span>
+            <span class="case-label">03　/　音訊體驗 · 非同步任務</span>
             <h2 lang="en">StudyMix AI</h2>
-            <small>早期原型 / Early MVP</small>
+            <small>早期原型</small>
+            <div class="archive-actions">
+              <a class="try" href="https://studymix.k-y.cc/?lang=zh-Hant"
+                >互動展示 ↗</a
+              ><a
+                href="https://github.com/kyeunga25/project-showcase/tree/main/sites/studymix"
+                >展示原碼 ↗</a
+              >
+            </div>
             <p>
-              這個原型探索如何把一段獲授權的錄音改編成適合專注聆聽的純音樂，同時保留原曲的主旋律。
+              如果把主唱換成輕柔的樂器，還能一聽就認出同一首歌嗎？我想把熟悉的旋律改編成適合長時間聆聽的純音樂。
             </p>
             <ol>
-              <li>在裝置上預聽錄音，選取片段，確認錄音和樂曲的使用權。</li>
-              <li>
-                選擇鋼琴、音樂盒等風格。兩張歷史畫面分別展示三種和五種風格的介面。
-              </li>
-              <li>
-                用合成音訊測試工作狀態和私人播放清單。樂器能否穩定接替人聲旋律，仍需真實音訊試聽驗證。
-              </li>
+              <li>選定一段音樂，調整起點和終點，試聽循環是否順暢。</li>
+              <li>挑選編曲風格，追蹤處理狀態及試聽記錄。</li>
+              <li>把想保留的版本放進私人清單，比較不同編曲。</li>
             </ol>
-            <p lang="en">
-              The prototype lets listeners preview a clip and choose an
-              instrumental style. Synthetic audio tested job handling and
-              playlists. The screens do not demonstrate melody preservation.
-            </p>
           </div>
           <div class="case-gallery">
             <a href="assets/project-studymix.jpg"
               ><img
-                alt="StudyMix AI · 初期選段及風格介面"
+                alt="StudyMix AI · 初期選段和風格介面"
                 src="assets/project-studymix.jpg"
                 width="1000"
                 height="650"
                 loading="lazy"
                 decoding="async"
-              /><span
-                >初期選段及風格介面 ·
-                <span lang="en">Three presets</span> ↗</span
-              ></a
+              /><span>初期選段和風格介面 ↗</span></a
             ><a href="assets/study-styles.png"
               ><img
-                alt="StudyMix AI · 擴充後的風格選擇"
+                alt="StudyMix AI · 後期五款預設"
                 src="assets/study-styles.png"
                 width="1586"
                 height="992"
                 loading="lazy"
                 decoding="async"
-              /><span
-                >擴充後的風格選擇 · <span lang="en">Five presets</span> ↗</span
-              ></a
+              /><span>後期五款預設 ↗</span></a
             >
+          </div>
+          <div class="retrospect">
+            <div>
+              <h3>版本演進</h3>
+              <p>
+                2026 年 7 月先定義音訊任務和服務介面，8
+                月加入試聽歷史與鍵盤控制。後期的選段及播放清單保留為本機原型。
+              </p>
+            </div>
+            <div>
+              <h3>設計取捨</h3>
+              <p>
+                我把工作流程和音樂品質分開驗證。合成音訊可以重複測試等候、完成和試聽，卻不能回答模型有沒有保留原曲。
+              </p>
+            </div>
+            <div>
+              <h3>驗證與限制</h3>
+              <p>
+                展示版用同一份原創樂譜切換六種編曲。音符已預先寫好，並未從上載的歌曲擷取主旋律，也沒有執行
+                AI 改編。
+              </p>
+            </div>
+            <div>
+              <h3>重啟時先驗證</h3>
+              <p>
+                若重啟，先用有權使用、已有參考樂譜的短片段，逐句比對音高、節拍和停頓，再做盲聽辨認。
+              </p>
+            </div>
+          </div>
+          <div class="case-end">
+            <a href="#main-content">↑ 返回索引</a
+            ><a href="archive-zh-hans.html#studymix" lang="zh-Hans">简中</a
+            ><a href="archive-en.html#studymix" lang="en">English</a>
           </div>
         </article>
         <article class="panel case" id="personal-space">
           <div class="case-copy">
-            <span class="case-label">04　/　雙語內容發佈</span>
+            <span class="case-label">04　/　全端開發 · 內容權限</span>
             <h2 lang="en">Personal Space</h2>
-            <small>v0.8.0 · 發行版 / Release</small>
+            <small>v0.8.0 發行版</small>
+            <div class="archive-actions">
+              <a class="try" href="https://space.k-y.cc/?lang=zh-Hant"
+                >互動展示 ↗</a
+              ><a
+                href="https://github.com/kyeunga25/project-showcase/tree/main/sites/personal-space"
+                >展示原碼 ↗</a
+              >
+            </div>
             <p>
-              公開閱讀和私人編輯分開運作。編輯者可以先整理筆記、文章和外部來源，再決定哪些內容可以發佈。
+              寫作要能反覆修改，讀者只應看見已核准的版本。我想把雙語文章、短筆記和外部來源選輯放在同一個閱讀空間。
             </p>
             <ol>
-              <li>在 Studio 編輯 Markdown 草稿，核對修訂記錄和儲存狀態。</li>
-              <li>
-                組合選輯，發佈前重新檢查來源權利，保存當次審閱的署名資料。
-              </li>
-              <li>
-                發佈後，圖片依照內容狀態顯示。若來源權利撤回，公開頁會停用相關內容。
-              </li>
+              <li>在 Studio 編寫 Markdown，確認草稿、版本和儲存狀態。</li>
+              <li>組合選輯，發佈前重新核對來源權利和署名。</li>
+              <li>圖片跟隨文章的公開狀態，撤回權利後停用受影響的內容。</li>
             </ol>
-            <p lang="en">
-              Editors draft bilingual posts in Studio and verify permissions
-              before publishing an edition. Public media follows the publication
-              state, and withdrawn permissions stop affected material from
-              appearing.
-            </p>
             <p>
               <a href="https://github.com/kyeunga25/personal-space"
-                >GitHub 原始碼 ↗</a
+                >原項目 · GitHub ↗</a
               >　<a
                 href="https://github.com/kyeunga25/personal-space/releases/tag/v0.8.0"
                 >v0.8.0 Release ↗</a
@@ -263,44 +361,85 @@
           <div class="case-gallery">
             <a href="assets/project-personal-space.webp"
               ><img
-                alt="Personal Space · 讀者瀏覽筆記、文章與選輯"
+                alt="Personal Space · 公開閱讀頁"
                 src="assets/project-personal-space.webp"
                 width="1280"
                 height="720"
                 loading="lazy"
                 decoding="async"
-              /><span
-                >讀者瀏覽筆記、文章與選輯 ·
-                <span lang="en">Public reading view</span> ↗</span
-              ></a
+              /><span>公開閱讀頁 ↗</span></a
             >
           </div>
+          <div class="retrospect">
+            <div>
+              <h3>版本演進</h3>
+              <p>
+                2026 年 7 月的 v0.6.0 整合 RSS 和選輯審閱。8 月的 v0.7
+                分開公開閱讀與私人編輯，v0.8.0 加入 Markdown 編輯和發佈前覆核。
+              </p>
+            </div>
+            <div>
+              <h3>設計取捨</h3>
+              <p>
+                審閱時有效的授權，發佈時可能已經改變。我保留當次署名記錄，並在發佈前重新檢查來源。無法確認權利就暫停顯示。
+              </p>
+            </div>
+            <div>
+              <h3>驗證與限制</h3>
+              <p>
+                驗收時要同時看文章頁、選輯和圖片的直接連結。展示版可試寫及覆核同一份草稿，權限和媒體規則屬於原系統。
+              </p>
+            </div>
+            <div>
+              <h3>重啟時先驗證</h3>
+              <p>
+                下一輪會把撤稿、撤權和快取失效串成一組回歸測試，從讀者端重新核對。
+              </p>
+            </div>
+          </div>
+          <div class="case-end">
+            <a href="#main-content">↑ 返回索引</a
+            ><a href="archive-zh-hans.html#personal-space" lang="zh-Hans"
+              >简中</a
+            ><a href="archive-en.html#personal-space" lang="en">English</a>
+          </div>
         </article>
-        <section class="panel case-links">
-          <h2>程式碼與開發指引</h2>
+        <section class="panel case-links" id="workflow">
+          <h2>如何與 AI Agent 協作</h2>
           <p>
-            我把代理可修改的範圍、測試步驟和提交前的檢查寫進項目指引。<a
-              href="https://github.com/kyeunga25/kyeunga25/blob/main/codex/AGENTS.example.md"
-              >Codex 指引範例 / Agent guidelines ↗</a
+            <a
+              href="https://github.com/kyeunga25/kyeunga25/blob/main/workflow/README.md"
+              >完整 AI 工作流程 ↗</a
             >
           </p>
           <p>
-            中文輸入法 / SSIME　<a
+            我先把產品問題寫成可以重現的例子。以 AisleStage
+            為例，批准後改價，原先的批准還能用嗎？我會讓一個 Agent
+            處理畫面狀態，另一個檢查版本規則，用同一個情境整合測試。
+          </p>
+          <p>
+            最後由我檢查合併後的差異、親手重試失敗路徑，分開記錄本機、CI
+            和正式環境的結果。試聽能發聲只證明播放正常，模型的音樂表現要另做聽測。
+          </p>
+          <a
+            href="https://github.com/kyeunga25/kyeunga25/blob/main/codex/AGENTS.example.md"
+            >Codex 指引範例 ↗</a
+          >
+          <p>
+            中文輸入法 · SSIME　<a
               href="https://github.com/kyeunga25/SSIME_Android"
               >Android</a
             >
             · <a href="https://github.com/kyeunga25/SSIME_ios">iOS</a>
           </p>
           <p>
-            衍生項目 / Forks　<a href="https://github.com/kyeunga25/BT-App"
-              >BT-App</a
-            >
+            衍生項目　<a href="https://github.com/kyeunga25/BT-App">BT-App</a>
             ·
             <a href="https://github.com/kyeunga25/CSCI3100-Project-SuperMall"
               >SuperMall</a
             >
           </p>
-          <a href="/#projects">← 返回精選作品 / Selected projects</a>
+          <a href="/#projects">← 返回精選作品</a>
         </section>
       </main>
       <footer class="site-footer">
