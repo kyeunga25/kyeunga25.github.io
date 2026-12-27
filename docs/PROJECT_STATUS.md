@@ -51,7 +51,7 @@ Anisonary and Wallpect both link to their live sites and public repositories. �
 
 ## 過往實作 / Archive
 
-[過往實作](../archive.html) 保留 AisleStage、RigStage、StudyMix AI 的畫面及 Personal Space 的發行紀錄。這些項目已暫停或結束，僅供回顧。模擬測試未驗證真實模型輸出。SSIME 提供兩個流動平台的程式碼，BT-App 和 SuperMall 為 Fork。
+[過往實作](../archive.html) 保留 AisleStage、RigStage、StudyMix AI 的畫面及 Personal Space 的發行紀錄。StudyMix AI 已停止開發，只保留瀏覽器互動展示。其餘項目已暫停或結束，僅供回顧。模擬測試未驗證真實模型輸出。SSIME 提供兩個流動平台的程式碼，BT-App 和 SuperMall 為 Fork。
 
 Earlier projects are documented through screenshots, source or releases. Archive is a portfolio label, independent of GitHub repository settings.
 
