@@ -31,6 +31,14 @@ Secret 一旦進入公開 commit，僅刪除目前檔案並不足夠。先撤銷
 相關使用，再由 repository 管理者評估通知及 history 清理；history rewrite 是另行
 批准的高風險工作。
 
+## 瀏覽器安全政策 / Browser security
+
+每個 HTML 頁面在載入資源前設定 Content Security Policy（CSP）。只允許同源圖片和樣式表，禁止執行腳本、透過 fetch 或 WebSocket 連線、提交表單及用 `<base>` 改寫相對連結的基準網址。頁內 JSON-LD 保留為結構化資料。外部網站連結仍可正常開啟。
+
+發布後以瀏覽器檢查三種語言的主頁、復盤、巢狀 404 及鍵盤導覽。確認樣式和圖片載入，主控台沒有政策違規。
+
+HTTP 回應標頭須在提供 HTTPS 的服務另行設定。用 `curl -sSI https://k-y.cc/` 核對實際回應，另查語言頁及不存在的路徑。HTML 的 CSP 無法設定 `frame-ancestors`，也無法啟用 HSTS。只有確認 HTTPS、憑證續期及重新導向可靠後才可啟用 HSTS，先用短效期限，避免影響子網域。
+
 ## 自動檢查
 
 `npm run check:public` 會檢查常見 secret／private-key 形狀、私人 home path、敏感檔案

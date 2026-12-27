@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { probeLink } from "./link-probe.mjs";
 
@@ -129,4 +129,55 @@ test("case studies have local screenshots, distinct anchors and public reference
   assert.ok(
     archive.includes('href="https://github.com/kyeunga25/personal-space"'),
   );
+});
+
+test("all pages restrict resources before loading and retain static metadata", async () => {
+  const root = new URL("../", import.meta.url);
+  const pages = (await readdir(root)).filter((file) => file.endsWith(".html"));
+  assert.ok(pages.includes("404.html"));
+  for (const file of pages) {
+    const html = await readFile(new URL(file, root), "utf8");
+    assert.equal(
+      html.match(/http-equiv="Content-Security-Policy"/gi)?.length,
+      1,
+      file,
+    );
+    const policy = html.match(
+      /<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"\s*\/?>/i,
+    );
+    assert.ok(policy, file);
+    assert.match(
+      html.slice(0, policy.index),
+      /<head>\s*<meta charset="UTF-8"\s*\/?>\s*$/i,
+      file,
+    );
+    assert.deepEqual(
+      policy[1].split(/;\s*/).sort(),
+      [
+        "base-uri 'none'",
+        "default-src 'none'",
+        "form-action 'none'",
+        "img-src 'self'",
+        "style-src 'self'",
+      ],
+      file,
+    );
+    assert.doesNotMatch(
+      html,
+      /<(?:base|form|iframe|object|embed|style)\b|\s(?:style|on\w+)=/i,
+      file,
+    );
+    for (const [, source] of html.matchAll(
+      /<(?:img|source)\b[^>]*?\bsrc="([^"]+)"/gi,
+    )) {
+      const base = new URL("https://example.org/");
+      assert.equal(new URL(source, base).origin, base.origin, file);
+    }
+    for (const [, attrs, data] of html.matchAll(
+      /<script\b([^>]*)>([\s\S]*?)<\/script>/gi,
+    )) {
+      assert.equal(attrs.trim(), 'type="application/ld+json"', file);
+      assert.equal(JSON.parse(data)["@type"], "ProfilePage", file);
+    }
+  }
 });
